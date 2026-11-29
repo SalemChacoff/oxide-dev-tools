@@ -472,6 +472,76 @@ app:
         en: Saved "%{path}"
       save_failed:
         en: "Couldn't save \"%{path}\": %{error}"
+  codecs:
+    base64:
+      encode:
+        en: Encode
+      decode:
+        en: Decode
+      alphabet_label:
+        en: Alphabet
+      alphabet_help:
+        en: The character set used for encoding and decoding.
+      alphabet_standard:
+        en: Standard
+      alphabet_url_safe:
+        en: URL-safe
+      input_label:
+        en: Input
+      input_help_encode:
+        en: Text to encode. Unicode is encoded as UTF-8.
+      input_help_decode:
+        en: Base64 text to decode. Whitespace is ignored.
+      validation_invalid:
+        en: Input is not valid base64
+      validation_utf8:
+        en: Decoded data is not valid UTF-8
+    hex:
+      encode:
+        en: Encode
+      decode:
+        en: Decode
+      case_label:
+        en: Case
+      case_help:
+        en: Letter case for the hex digits. Decoding is case-insensitive.
+      case_lower:
+        en: Lowercase
+      case_upper:
+        en: Uppercase
+      input_label:
+        en: Input
+      input_help_encode:
+        en: Text to encode. Unicode is encoded as UTF-8.
+      input_help_decode:
+        en: Hex text to decode. Whitespace is ignored.
+      validation_invalid:
+        en: Input is not valid hex
+      validation_utf8:
+        en: Decoded data is not valid UTF-8
+    url-codec:
+      encode:
+        en: Encode
+      decode:
+        en: Decode
+      scheme_label:
+        en: Encoding
+      scheme_help:
+        en: Standard percent-encoding, or form encoding where spaces become +.
+      scheme_standard:
+        en: Standard
+      scheme_form:
+        en: Form
+      input_label:
+        en: Input
+      input_help_encode:
+        en: Text to encode. Unicode is encoded as UTF-8.
+      input_help_decode:
+        en: Percent-encoded text to decode. In form mode, + becomes a space.
+      validation_invalid:
+        en: Input is not valid percent-encoded text
+      validation_utf8:
+        en: Decoded data is not valid UTF-8
   settings:
     title:
       en: Settings
