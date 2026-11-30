@@ -10,6 +10,8 @@
 
 pub mod case_view;
 pub mod count_view;
+pub mod truncate_view;
 
 pub use case_view::CaseView;
 pub use count_view::CountView;
+pub use truncate_view::TruncateView;

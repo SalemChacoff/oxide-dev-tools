@@ -163,7 +163,7 @@ app:
         title:
           en: Truncate
         description:
-          en: Clip and pad text to a length.
+          en: Clip text to a length with an ellipsis.
     converters:
       doc:
         title:
@@ -593,6 +593,37 @@ app:
         en: Lines
       metric_paragraphs:
         en: Paragraphs
+    truncate:
+      position_label:
+        en: Ellipsis position
+      position_help:
+        en: Where the ellipsis sits in the truncated output.
+      position_end:
+        en: End
+      position_start:
+        en: Start
+      position_middle:
+        en: Middle
+      input_label:
+        en: Text
+      input_help:
+        en: Text to truncate. Lengths count Unicode characters, not bytes; text that already fits is returned unchanged.
+      max_length_label:
+        en: Maximum length
+      max_length_help:
+        en: Maximum output length in characters, ellipsis included.
+      max_length_placeholder:
+        en: 80
+      ellipsis_label:
+        en: Ellipsis
+      ellipsis_help:
+        en: Marker added when truncation occurs; empty cuts without one.
+      truncate:
+        en: Truncate
+      validation_number:
+        en: Enter a whole number.
+      validation_ellipsis_too_long:
+        en: Ellipsis is longer than the maximum length
   settings:
     title:
       en: Settings

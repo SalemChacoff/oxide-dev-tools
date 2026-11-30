@@ -35,6 +35,11 @@ mod tests {
         assert_eq!(rust_i18n::t!("app.result.title"), "Result");
         assert_eq!(rust_i18n::t!("app.recent.title"), "Recent runs");
         assert_eq!(rust_i18n::t!("app.categories.generators"), "Generators");
+        assert_eq!(rust_i18n::t!("app.text.truncate.truncate"), "Truncate");
+        assert_eq!(
+            rust_i18n::t!("app.text.truncate.validation_ellipsis_too_long"),
+            "Ellipsis is longer than the maximum length"
+        );
         assert_eq!(rust_i18n::t!("app.recent.minutes_ago", n = 3), "3m ago");
 
         // Unknown locales fall back to English instead of returning the key.
