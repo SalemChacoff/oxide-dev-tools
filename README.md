@@ -747,7 +747,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 
 #### Phase 7.7 — Text Utilities UI
 - [x] Case conversion
-- [ ] Text statistics
+- [x] Text statistics
 - [ ] Truncate / ellipsis
 - [ ] String encode/decode (HTML entities, unicode escapes)
 - [ ] Character scanning (whitespace, hidden, non-ASCII)

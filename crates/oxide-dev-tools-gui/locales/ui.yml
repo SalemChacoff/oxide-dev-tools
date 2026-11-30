@@ -576,6 +576,23 @@ app:
         en: Convert
       validation_empty:
         en: Input contains no word characters
+    count:
+      input_label:
+        en: Text
+      input_help:
+        en: Text to count. Characters, bytes, words, lines, and paragraphs are reported.
+      count:
+        en: Count
+      metric_characters:
+        en: Characters
+      metric_bytes:
+        en: Bytes
+      metric_words:
+        en: Words
+      metric_lines:
+        en: Lines
+      metric_paragraphs:
+        en: Paragraphs
   settings:
     title:
       en: Settings

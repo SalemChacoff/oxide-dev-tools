@@ -36,7 +36,7 @@ use crate::shell::actions::{SetDarkTheme, SetLightTheme, SetSystemTheme, ToggleP
 use crate::shell::navigation::Destination;
 use crate::shell::palette;
 use crate::shell::search_header::SearchHeader;
-use crate::text::CaseView;
+use crate::text::{CaseView, CountView};
 use crate::theme::{self, ThemePreference};
 
 /// The window's app content.
@@ -60,6 +60,7 @@ pub struct ShellView {
     hex_page: Entity<HexView>,
     url_codec_page: Entity<UrlCodecView>,
     case_page: Entity<CaseView>,
+    count_page: Entity<CountView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -96,6 +97,7 @@ impl ShellView {
         let hex_page = cx.new(|cx| HexView::new(window, cx).on_run(run_reporter.clone()));
         let url_codec_page = cx.new(|cx| UrlCodecView::new(window, cx).on_run(run_reporter.clone()));
         let case_page = cx.new(|cx| CaseView::new(window, cx).on_run(run_reporter.clone()));
+        let count_page = cx.new(|cx| CountView::new(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -159,6 +161,7 @@ impl ShellView {
             hex_page,
             url_codec_page,
             case_page,
+            count_page,
             _subscriptions: subscriptions,
         }
     }
@@ -338,6 +341,7 @@ impl ShellView {
             "hex" => self.hex_page.clone().into_any_element(),
             "url-codec" => self.url_codec_page.clone().into_any_element(),
             "case" => self.case_page.clone().into_any_element(),
+            "count" => self.count_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -847,6 +851,39 @@ mod tests {
             let tool = window
                 .try_find((ElementId::from("sidebar-tool"), "case"))
                 .expect("the case tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_count_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-count", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The text statistics page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("count-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.count.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.count.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "count"))
+                .expect("the count tool row renders");
             assert_eq!(tool.selected(), Some(true));
         });
     }

@@ -9,5 +9,7 @@
 //! recent-runs history stays in sync.
 
 pub mod case_view;
+pub mod count_view;
 
 pub use case_view::CaseView;
+pub use count_view::CountView;
