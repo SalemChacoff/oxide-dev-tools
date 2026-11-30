@@ -16,6 +16,7 @@ pub mod generators;
 pub mod i18n;
 pub mod shared;
 pub mod shell;
+pub mod text;
 pub mod theme;
 
 // The application's locale file (locales/ui.yml). English is the default

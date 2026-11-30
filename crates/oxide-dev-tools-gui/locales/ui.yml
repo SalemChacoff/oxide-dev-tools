@@ -542,6 +542,40 @@ app:
         en: Input is not valid percent-encoded text
       validation_utf8:
         en: Decoded data is not valid UTF-8
+  text:
+    case:
+      target_label:
+        en: Target case
+      target_help:
+        en: The letter case of the converted output.
+      target_camel:
+        en: camelCase
+      target_pascal:
+        en: PascalCase
+      target_snake:
+        en: snake_case
+      target_screaming_snake:
+        en: SCREAMING_SNAKE
+      target_kebab:
+        en: kebab-case
+      target_screaming_kebab:
+        en: SCREAMING-KEBAB
+      target_dot:
+        en: dot.case
+      target_title:
+        en: Title Case
+      target_lower:
+        en: lower case
+      target_upper:
+        en: UPPER CASE
+      input_label:
+        en: Input
+      input_help:
+        en: Text to convert. Separators and case changes split words.
+      convert:
+        en: Convert
+      validation_empty:
+        en: Input contains no word characters
   settings:
     title:
       en: Settings

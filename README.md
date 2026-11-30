@@ -746,7 +746,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [ ] PEM/PFX parsing and ZIP compression (blocked on the Phase 3.1 core entry points)
 
 #### Phase 7.7 — Text Utilities UI
-- [ ] Case conversion
+- [x] Case conversion
 - [ ] Text statistics
 - [ ] Truncate / ellipsis
 - [ ] String encode/decode (HTML entities, unicode escapes)
