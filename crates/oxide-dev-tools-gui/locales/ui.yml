@@ -644,6 +644,69 @@ app:
         en: Lines
       metric_paragraphs:
         en: Paragraphs
+    scan:
+      input_label:
+        en: Text
+      input_help:
+        en: Text to scan. Whitespace-only input is scanned too.
+      groups_label:
+        en: Report
+      groups_help:
+        en: Filters choose which findings are listed; the group totals cover the whole input.
+      include_whitespace:
+        en: Whitespace
+      include_hidden:
+        en: Hidden
+      include_non_ascii:
+        en: Non-ASCII
+      scan:
+        en: Scan
+      validation_no_groups:
+        en: Select at least one character group.
+      metric_findings:
+        en: Findings
+      metric_whitespace:
+        en: Whitespace
+      metric_hidden:
+        en: Hidden
+      metric_non_ascii:
+        en: Non-ASCII
+      metric_characters:
+        en: Characters
+      characters_value:
+        en: "%{total} total, %{visible} visible"
+      finding:
+        en: "Line %{line}, column %{column} · U+%{codepoint} · %{name} · %{class}"
+      no_findings:
+        en: No matching characters found
+      run_summary:
+        en: "Findings: %{findings}"
+      class_space:
+        en: Whitespace (space)
+      class_tab:
+        en: Whitespace (tab)
+      class_newline:
+        en: Whitespace (newline)
+      class_ascii_whitespace:
+        en: Whitespace (ASCII)
+      class_unicode_whitespace:
+        en: Whitespace (Unicode)
+      class_control:
+        en: Control
+      class_zero_width:
+        en: Zero width
+      class_bidi_control:
+        en: Bidi control
+      class_format:
+        en: Format
+      class_private_use:
+        en: Private use
+      class_noncharacter:
+        en: Noncharacter
+      class_combining_mark:
+        en: Combining mark
+      class_visible:
+        en: Visible
     truncate:
       position_label:
         en: Ellipsis position

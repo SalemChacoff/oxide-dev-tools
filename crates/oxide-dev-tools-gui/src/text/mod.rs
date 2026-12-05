@@ -11,9 +11,11 @@
 pub mod case_view;
 pub mod codec_view;
 pub mod count_view;
+pub mod scan_view;
 pub mod truncate_view;
 
 pub use case_view::CaseView;
 pub use codec_view::CodecView;
 pub use count_view::CountView;
+pub use scan_view::ScanView;
 pub use truncate_view::TruncateView;

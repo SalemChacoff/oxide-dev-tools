@@ -750,7 +750,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] Text statistics
 - [x] Truncate / ellipsis
 - [x] String encode/decode (HTML entities, unicode escapes)
-- [ ] Character scanning (whitespace, hidden, non-ASCII)
+- [x] Character scanning (whitespace, hidden, non-ASCII)
 
 #### Phase 7.8 — Converters UI
 - [ ] Timestamp converter
