@@ -576,6 +576,57 @@ app:
         en: Convert
       validation_empty:
         en: Input contains no word characters
+    codec:
+      encode:
+        en: Encode
+      decode:
+        en: Decode
+      format_label:
+        en: Format
+      format_help:
+        en: The escape syntax to encode or decode.
+      format_html:
+        en: HTML entities
+      format_unicode:
+        en: Unicode escapes
+      html_mode_label:
+        en: Escape mode
+      html_mode_help:
+        en: Attribute mode also escapes quotes; text mode leaves them literal.
+      html_mode_attribute:
+        en: Attribute
+      html_mode_text:
+        en: Text
+      unicode_style_label:
+        en: Escape style
+      unicode_style_help:
+        en: JSON uses \uXXXX and surrogate pairs; Rust uses \u{...}.
+      unicode_style_json:
+        en: JSON
+      unicode_style_rust:
+        en: Rust
+      input_label:
+        en: Input
+      input_help_encode_html:
+        en: Text to escape. HTML-significant characters become entities.
+      input_help_decode_html:
+        en: Entities to decode, including named and numeric references. Names are case-sensitive and need a trailing semicolon.
+      input_help_encode_unicode:
+        en: Text to escape. Non-ASCII characters become escape sequences.
+      input_help_decode_unicode:
+        en: 'Escapes to decode: \uXXXX, \u{...}, and \UXXXXXXXX. Other backslash escapes stay literal.'
+      validation_unknown_entity:
+        en: Unknown HTML entity (names are case-sensitive)
+      validation_invalid_entity:
+        en: Malformed HTML entity reference
+      validation_invalid_html_codepoint:
+        en: HTML entity references a codepoint outside the Unicode range
+      validation_invalid_escape:
+        en: Malformed Unicode escape sequence
+      validation_invalid_unicode_codepoint:
+        en: Escape references a codepoint outside the Unicode range
+      validation_lone_surrogate:
+        en: High surrogate escape is not followed by a low surrogate
     count:
       input_label:
         en: Text

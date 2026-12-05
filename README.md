@@ -749,7 +749,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] Case conversion
 - [x] Text statistics
 - [x] Truncate / ellipsis
-- [ ] String encode/decode (HTML entities, unicode escapes)
+- [x] String encode/decode (HTML entities, unicode escapes)
 - [ ] Character scanning (whitespace, hidden, non-ASCII)
 
 #### Phase 7.8 — Converters UI
