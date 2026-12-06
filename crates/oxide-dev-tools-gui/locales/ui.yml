@@ -738,6 +738,72 @@ app:
         en: Enter a whole number.
       validation_ellipsis_too_long:
         en: Ellipsis is longer than the maximum length
+  converters:
+    timestamp:
+      input_format_label:
+        en: Input format
+      input_format_help:
+        en: How to read the input, or detect it automatically.
+      input_format_auto:
+        en: Auto-detect
+      input_format_unix:
+        en: Unix timestamp
+      input_format_iso:
+        en: ISO 8601
+      input_format_rfc2822:
+        en: RFC 2822
+      input_format_human:
+        en: Human-readable
+      input_label:
+        en: Input
+      input_help:
+        en: A Unix timestamp, an ISO 8601 or RFC 2822 date, or a human-readable date such as June 07, 2026 12:34:56 PM +0000.
+      input_placeholder:
+        en: "1750000000 or 2026-06-07T12:34:56Z"
+      output_format_label:
+        en: Output format
+      output_format_help:
+        en: Auto picks ISO 8601 for unix input and unix for date input.
+      output_format_auto:
+        en: Auto (smart)
+      output_format_unix:
+        en: Unix timestamp
+      output_format_iso:
+        en: ISO 8601
+      output_format_rfc2822:
+        en: RFC 2822
+      output_format_human:
+        en: Human-readable
+      unit_label:
+        en: Unit
+      unit_help:
+        en: Unix input is auto-detected by digit count; unix output renders in seconds unless a unit is chosen.
+      unit_auto:
+        en: Auto-detect
+      unit_seconds:
+        en: Seconds
+      unit_milliseconds:
+        en: Milliseconds
+      unit_microseconds:
+        en: Microseconds
+      unit_nanoseconds:
+        en: Nanoseconds
+      precision_label:
+        en: Precision
+      precision_help:
+        en: 0 to 9 fractional digits for ISO 8601 and unix output, truncated rather than rounded; empty trims trailing zeros.
+      precision_placeholder:
+        en: Auto
+      zone_label:
+        en: Timezone
+      zone_help:
+        en: "utc, local, an offset such as +05:30, or an IANA name such as Europe/Berlin. Ignored for unix output."
+      zone_placeholder:
+        en: "utc, local, +05:30, Europe/Berlin"
+      validation_precision:
+        en: Precision must be between 0 and 9
+      validation_unrecognized:
+        en: Could not detect the format; choose an input format or enter a Unix, ISO 8601, RFC 2822, or human-readable value
   settings:
     title:
       en: Settings

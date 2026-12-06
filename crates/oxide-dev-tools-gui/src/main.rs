@@ -12,6 +12,7 @@
 
 pub mod assets;
 pub mod codecs;
+pub mod converters;
 pub mod generators;
 pub mod i18n;
 pub mod shared;
