@@ -7,8 +7,10 @@
 //! [`RunReporter`](crate::shared::run_seam::RunReporter) seam so the shell's
 //! recent-runs history stays in sync.
 
+pub mod doc_view;
 pub mod timestamp_view;
 pub mod unit_view;
 
+pub use doc_view::DocView;
 pub use timestamp_view::TimestampView;
 pub use unit_view::UnitView;

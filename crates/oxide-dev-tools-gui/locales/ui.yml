@@ -739,6 +739,41 @@ app:
       validation_ellipsis_too_long:
         en: Ellipsis is longer than the maximum length
   converters:
+    doc:
+      source_label:
+        en: Source format
+      source_help:
+        en: The format of the document you paste.
+      target_label:
+        en: Target format
+      target_help:
+        en: The format to convert into; the source format is not offered.
+      format_json:
+        en: JSON
+      format_yaml:
+        en: YAML
+      format_xml:
+        en: XML
+      input_label:
+        en: Input
+      input_help_json:
+        en: Paste a JSON document to convert.
+      input_help_yaml:
+        en: Paste a YAML document to convert.
+      input_help_xml:
+        en: Paste an XML document to convert.
+      root_name_label:
+        en: Root element
+      root_name_help:
+        en: Name of the root element for XML output; empty uses "root".
+      root_name_placeholder:
+        en: root
+      output_label:
+        en: Output options
+      pretty_label:
+        en: Pretty-print
+      pretty_help:
+        en: Indent JSON and XML output with two spaces.
     timestamp:
       input_format_label:
         en: Input format
