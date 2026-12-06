@@ -36,6 +36,7 @@ use crate::shell::actions::{SetDarkTheme, SetLightTheme, SetSystemTheme, ToggleP
 use crate::shell::navigation::Destination;
 use crate::shell::palette;
 use crate::shell::search_header::SearchHeader;
+use crate::text::{CaseView, CodecView, CountView, ScanView, TruncateView};
 use crate::theme::{self, ThemePreference};
 
 /// The window's app content.
@@ -58,6 +59,11 @@ pub struct ShellView {
     base64_page: Entity<Base64View>,
     hex_page: Entity<HexView>,
     url_codec_page: Entity<UrlCodecView>,
+    case_page: Entity<CaseView>,
+    codec_page: Entity<CodecView>,
+    count_page: Entity<CountView>,
+    scan_page: Entity<ScanView>,
+    truncate_page: Entity<TruncateView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -93,6 +99,11 @@ impl ShellView {
         let base64_page = cx.new(|cx| Base64View::new(window, cx).on_run(run_reporter.clone()));
         let hex_page = cx.new(|cx| HexView::new(window, cx).on_run(run_reporter.clone()));
         let url_codec_page = cx.new(|cx| UrlCodecView::new(window, cx).on_run(run_reporter.clone()));
+        let case_page = cx.new(|cx| CaseView::new(window, cx).on_run(run_reporter.clone()));
+        let codec_page = cx.new(|cx| CodecView::new(window, cx).on_run(run_reporter.clone()));
+        let count_page = cx.new(|cx| CountView::new(window, cx).on_run(run_reporter.clone()));
+        let scan_page = cx.new(|cx| ScanView::new(window, cx).on_run(run_reporter.clone()));
+        let truncate_page = cx.new(|cx| TruncateView::new(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -155,6 +166,11 @@ impl ShellView {
             base64_page,
             hex_page,
             url_codec_page,
+            case_page,
+            codec_page,
+            count_page,
+            scan_page,
+            truncate_page,
             _subscriptions: subscriptions,
         }
     }
@@ -333,6 +349,11 @@ impl ShellView {
             "base64" => self.base64_page.clone().into_any_element(),
             "hex" => self.hex_page.clone().into_any_element(),
             "url-codec" => self.url_codec_page.clone().into_any_element(),
+            "case" => self.case_page.clone().into_any_element(),
+            "codec" => self.codec_page.clone().into_any_element(),
+            "count" => self.count_page.clone().into_any_element(),
+            "scan" => self.scan_page.clone().into_any_element(),
+            "truncate" => self.truncate_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -809,6 +830,171 @@ mod tests {
             let tool = window
                 .try_find((ElementId::from("sidebar-tool"), "url-codec"))
                 .expect("the url-codec tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_case_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-case", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The case page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("case-target").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.case.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.case.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "case"))
+                .expect("the case tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_count_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-count", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The text statistics page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("count-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.count.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.count.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "count"))
+                .expect("the count tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_truncate_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-truncate", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The truncate page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("truncate-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.truncate.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.truncate.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "truncate"))
+                .expect("the truncate tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_string_codec_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-codec", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The string codec page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("codec-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.codec.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.codec.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "codec"))
+                .expect("the codec tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_scan_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-scan", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The character scan page shipped in Phase 7.7 — the placeholder is gone.
+            assert!(window.try_find("scan-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.text.scan.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.text.scan.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "scan"))
+                .expect("the scan tool row renders");
             assert_eq!(tool.selected(), Some(true));
         });
     }

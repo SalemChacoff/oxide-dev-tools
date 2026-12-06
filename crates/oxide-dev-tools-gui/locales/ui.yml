@@ -163,7 +163,7 @@ app:
         title:
           en: Truncate
         description:
-          en: Clip and pad text to a length.
+          en: Clip text to a length with an ellipsis.
     converters:
       doc:
         title:
@@ -542,6 +542,202 @@ app:
         en: Input is not valid percent-encoded text
       validation_utf8:
         en: Decoded data is not valid UTF-8
+  text:
+    case:
+      target_label:
+        en: Target case
+      target_help:
+        en: The letter case of the converted output.
+      target_camel:
+        en: camelCase
+      target_pascal:
+        en: PascalCase
+      target_snake:
+        en: snake_case
+      target_screaming_snake:
+        en: SCREAMING_SNAKE
+      target_kebab:
+        en: kebab-case
+      target_screaming_kebab:
+        en: SCREAMING-KEBAB
+      target_dot:
+        en: dot.case
+      target_title:
+        en: Title Case
+      target_lower:
+        en: lower case
+      target_upper:
+        en: UPPER CASE
+      input_label:
+        en: Input
+      input_help:
+        en: Text to convert. Separators and case changes split words.
+      convert:
+        en: Convert
+      validation_empty:
+        en: Input contains no word characters
+    codec:
+      encode:
+        en: Encode
+      decode:
+        en: Decode
+      format_label:
+        en: Format
+      format_help:
+        en: The escape syntax to encode or decode.
+      format_html:
+        en: HTML entities
+      format_unicode:
+        en: Unicode escapes
+      html_mode_label:
+        en: Escape mode
+      html_mode_help:
+        en: Attribute mode also escapes quotes; text mode leaves them literal.
+      html_mode_attribute:
+        en: Attribute
+      html_mode_text:
+        en: Text
+      unicode_style_label:
+        en: Escape style
+      unicode_style_help:
+        en: JSON uses \uXXXX and surrogate pairs; Rust uses \u{...}.
+      unicode_style_json:
+        en: JSON
+      unicode_style_rust:
+        en: Rust
+      input_label:
+        en: Input
+      input_help_encode_html:
+        en: Text to escape. HTML-significant characters become entities.
+      input_help_decode_html:
+        en: Entities to decode, including named and numeric references. Names are case-sensitive and need a trailing semicolon.
+      input_help_encode_unicode:
+        en: Text to escape. Non-ASCII characters become escape sequences.
+      input_help_decode_unicode:
+        en: 'Escapes to decode: \uXXXX, \u{...}, and \UXXXXXXXX. Other backslash escapes stay literal.'
+      validation_unknown_entity:
+        en: Unknown HTML entity (names are case-sensitive)
+      validation_invalid_entity:
+        en: Malformed HTML entity reference
+      validation_invalid_html_codepoint:
+        en: HTML entity references a codepoint outside the Unicode range
+      validation_invalid_escape:
+        en: Malformed Unicode escape sequence
+      validation_invalid_unicode_codepoint:
+        en: Escape references a codepoint outside the Unicode range
+      validation_lone_surrogate:
+        en: High surrogate escape is not followed by a low surrogate
+    count:
+      input_label:
+        en: Text
+      input_help:
+        en: Text to count. Characters, bytes, words, lines, and paragraphs are reported.
+      count:
+        en: Count
+      metric_characters:
+        en: Characters
+      metric_bytes:
+        en: Bytes
+      metric_words:
+        en: Words
+      metric_lines:
+        en: Lines
+      metric_paragraphs:
+        en: Paragraphs
+    scan:
+      input_label:
+        en: Text
+      input_help:
+        en: Text to scan. Whitespace-only input is scanned too.
+      groups_label:
+        en: Report
+      groups_help:
+        en: Filters choose which findings are listed; the group totals cover the whole input.
+      include_whitespace:
+        en: Whitespace
+      include_hidden:
+        en: Hidden
+      include_non_ascii:
+        en: Non-ASCII
+      scan:
+        en: Scan
+      validation_no_groups:
+        en: Select at least one character group.
+      metric_findings:
+        en: Findings
+      metric_whitespace:
+        en: Whitespace
+      metric_hidden:
+        en: Hidden
+      metric_non_ascii:
+        en: Non-ASCII
+      metric_characters:
+        en: Characters
+      characters_value:
+        en: "%{total} total, %{visible} visible"
+      finding:
+        en: "Line %{line}, column %{column} · U+%{codepoint} · %{name} · %{class}"
+      no_findings:
+        en: No matching characters found
+      run_summary:
+        en: "Findings: %{findings}"
+      class_space:
+        en: Whitespace (space)
+      class_tab:
+        en: Whitespace (tab)
+      class_newline:
+        en: Whitespace (newline)
+      class_ascii_whitespace:
+        en: Whitespace (ASCII)
+      class_unicode_whitespace:
+        en: Whitespace (Unicode)
+      class_control:
+        en: Control
+      class_zero_width:
+        en: Zero width
+      class_bidi_control:
+        en: Bidi control
+      class_format:
+        en: Format
+      class_private_use:
+        en: Private use
+      class_noncharacter:
+        en: Noncharacter
+      class_combining_mark:
+        en: Combining mark
+      class_visible:
+        en: Visible
+    truncate:
+      position_label:
+        en: Ellipsis position
+      position_help:
+        en: Where the ellipsis sits in the truncated output.
+      position_end:
+        en: End
+      position_start:
+        en: Start
+      position_middle:
+        en: Middle
+      input_label:
+        en: Text
+      input_help:
+        en: Text to truncate. Lengths count Unicode characters, not bytes; text that already fits is returned unchanged.
+      max_length_label:
+        en: Maximum length
+      max_length_help:
+        en: Maximum output length in characters, ellipsis included.
+      max_length_placeholder:
+        en: 80
+      ellipsis_label:
+        en: Ellipsis
+      ellipsis_help:
+        en: Marker added when truncation occurs; empty cuts without one.
+      truncate:
+        en: Truncate
+      validation_number:
+        en: Enter a whole number.
+      validation_ellipsis_too_long:
+        en: Ellipsis is longer than the maximum length
   settings:
     title:
       en: Settings

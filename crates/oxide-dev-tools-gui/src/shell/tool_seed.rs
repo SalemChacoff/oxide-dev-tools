@@ -116,7 +116,8 @@ fn register_text(registry: &mut ToolRegistry) -> Result<(), RegistryError> {
     registry.register(
         tool("truncate", Category::Text, IconName::Ellipsis)
             .with_alias("clip")
-            .with_alias("pad"),
+            .with_alias("ellipsis")
+            .with_alias("shorten"),
     )?;
     Ok(())
 }
