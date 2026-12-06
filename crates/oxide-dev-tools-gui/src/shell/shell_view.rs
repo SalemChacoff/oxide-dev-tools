@@ -28,7 +28,7 @@ use gpui_kit::{
 };
 
 use crate::codecs::{Base64View, HexView, UrlCodecView};
-use crate::converters::TimestampView;
+use crate::converters::{TimestampView, UnitView};
 use crate::generators::{FakeView, IdView, KeyView, LoremView, RunReporter, SampleView};
 use crate::shared::recent_runs::{RecentRuns, RecentRunsState};
 use crate::shared::registry::{Category, registry};
@@ -66,6 +66,7 @@ pub struct ShellView {
     scan_page: Entity<ScanView>,
     truncate_page: Entity<TruncateView>,
     timestamp_page: Entity<TimestampView>,
+    unit_page: Entity<UnitView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -107,6 +108,7 @@ impl ShellView {
         let scan_page = cx.new(|cx| ScanView::new(window, cx).on_run(run_reporter.clone()));
         let truncate_page = cx.new(|cx| TruncateView::new(window, cx).on_run(run_reporter.clone()));
         let timestamp_page = cx.new(|cx| TimestampView::new(window, cx).on_run(run_reporter.clone()));
+        let unit_page = cx.new(|cx| UnitView::new(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -175,6 +177,7 @@ impl ShellView {
             scan_page,
             truncate_page,
             timestamp_page,
+            unit_page,
             _subscriptions: subscriptions,
         }
     }
@@ -359,6 +362,7 @@ impl ShellView {
             "scan" => self.scan_page.clone().into_any_element(),
             "truncate" => self.truncate_page.clone().into_any_element(),
             "timestamp" => self.timestamp_page.clone().into_any_element(),
+            "unit" => self.unit_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -715,9 +719,9 @@ mod tests {
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-            // `unit` is still unshipped; retarget this check as later
+            // `doc` is still unshipped; retarget this check as later
             // phases replace the placeholder.
-            window.click("tool-card-unit", cx);
+            window.click("tool-card-doc", cx);
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
@@ -727,7 +731,7 @@ mod tests {
                 .try_find("tool-page-title")
                 .expect("the placeholder title renders");
             assert_eq!(title.role(), Some(Role::Heading));
-            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.converters.unit.title").as_ref()));
+            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.converters.doc.title").as_ref()));
 
             let placeholder = window
                 .try_find("tool-placeholder")
@@ -736,7 +740,7 @@ mod tests {
             assert_eq!(placeholder.label(), Some(rust_i18n::t!("app.shell.placeholder_title").as_ref()));
 
             let detail = window.try_find("detail").expect("the detail area renders");
-            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.converters.unit.title").as_ref()));
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.converters.doc.title").as_ref()));
         });
     }
 
@@ -1033,6 +1037,39 @@ mod tests {
             let tool = window
                 .try_find((ElementId::from("sidebar-tool"), "timestamp"))
                 .expect("the timestamp tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_unit_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-unit", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            // The unit page shipped in Phase 7.8 — the placeholder is gone.
+            assert!(window.try_find("unit-value").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.converters.unit.title").as_ref()));
+
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.converters.unit.title").as_ref()));
+
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "unit"))
+                .expect("the unit tool row renders");
             assert_eq!(tool.selected(), Some(true));
         });
     }

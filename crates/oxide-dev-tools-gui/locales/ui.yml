@@ -804,6 +804,47 @@ app:
         en: Precision must be between 0 and 9
       validation_unrecognized:
         en: Could not detect the format; choose an input format or enter a Unix, ISO 8601, RFC 2822, or human-readable value
+    unit:
+      category_storage:
+        en: Storage
+      category_data_rate:
+        en: Data rate
+      category_length:
+        en: Length
+      category_time:
+        en: Time
+      category_mass:
+        en: Mass
+      value_label:
+        en: Value
+      value_help:
+        en: A number, optionally with the unit attached (for example 1.5gB or 5km).
+      value_placeholder:
+        en: "1.5gB or 5km"
+      from_label:
+        en: From
+      from_help:
+        en: The source unit, or Auto to read it from the value.
+      from_auto:
+        en: Auto (from value)
+      to_label:
+        en: To
+      to_help:
+        en: The unit to convert into.
+      precision_label:
+        en: Precision
+      precision_help:
+        en: 0 to 18 fractional digits, truncated rather than rounded; empty keeps the exact result.
+      precision_placeholder:
+        en: Auto
+      anchor_label:
+        en: Anchor date
+      anchor_help:
+        en: Calendar anchor for month and year conversions (YYYY-MM-DD).
+      anchor_placeholder:
+        en: "1970-01-01"
+      validation_precision:
+        en: Precision must be between 0 and 18
   settings:
     title:
       en: Settings

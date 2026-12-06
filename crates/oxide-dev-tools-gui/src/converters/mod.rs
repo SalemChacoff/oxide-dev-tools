@@ -8,5 +8,7 @@
 //! recent-runs history stays in sync.
 
 pub mod timestamp_view;
+pub mod unit_view;
 
 pub use timestamp_view::TimestampView;
+pub use unit_view::UnitView;

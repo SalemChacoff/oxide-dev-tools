@@ -24,7 +24,9 @@ pub use converters::timestamp_converter::{
     TimestampError, TimestampInputFormat, TimestampKind, TimestampOptions, TimestampOutputFormat, TimestampUnit,
     TimestampZone, convert_timestamp, parse_timestamp_zone,
 };
-pub use converters::unit_converter::{UnitCategory, UnitError, UnitKind, UnitOptions, convert_unit, unit_catalog};
+pub use converters::unit_converter::{
+    UnitCategory, UnitError, UnitInfo, UnitKind, UnitOptions, convert_unit, unit_catalog, unit_list,
+};
 pub use generators::fake_generator::{FakeError, FakeKind, FakeOptions, generate_fake};
 pub use generators::id_generator::{
     IdError, IdKind, STANDARD_UUID_NAMESPACES, generate_id, parse_date, parse_namespace_uuid,
