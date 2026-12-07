@@ -753,9 +753,9 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] Character scanning (whitespace, hidden, non-ASCII)
 
 #### Phase 7.8 — Converters UI
-- [ ] Timestamp converter
-- [ ] Unit converter
-- [ ] JSON ↔ YAML ↔ XML document conversion
+- [x] Timestamp converter
+- [x] Unit converter
+- [x] JSON ↔ YAML ↔ XML document conversion
 
 #### Phase 7.9 — Validators UI
 - [ ] Email, URL/URI, IP

@@ -140,6 +140,7 @@ fn register_converters(registry: &mut ToolRegistry) -> Result<(), RegistryError>
         tool("unit", Category::Converters, IconName::Scale)
             .with_alias("length")
             .with_alias("mass")
+            .with_alias("rate")
             .with_alias("storage")
             .with_alias("time"),
     )?;

@@ -19,12 +19,14 @@ pub use comparators::semver_diff::{
     SemverReport, SemverSatisfiesOptions, SemverSatisfiesReport, SemverSide, compare_semver,
 };
 pub use comparators::text_diff::{DiffMode, TextDiffError, TextDiffOptions, diff_text};
-pub use converters::doc_converter::{DocError, DocKind, DocOptions, convert_doc};
+pub use converters::doc_converter::{DEFAULT_ROOT_NAME, DocError, DocKind, DocOptions, convert_doc};
 pub use converters::timestamp_converter::{
     TimestampError, TimestampInputFormat, TimestampKind, TimestampOptions, TimestampOutputFormat, TimestampUnit,
     TimestampZone, convert_timestamp, parse_timestamp_zone,
 };
-pub use converters::unit_converter::{UnitCategory, UnitError, UnitKind, UnitOptions, convert_unit, unit_catalog};
+pub use converters::unit_converter::{
+    UnitCategory, UnitError, UnitInfo, UnitKind, UnitOptions, convert_unit, unit_catalog, unit_list,
+};
 pub use generators::fake_generator::{FakeError, FakeKind, FakeOptions, generate_fake};
 pub use generators::id_generator::{
     IdError, IdKind, STANDARD_UUID_NAMESPACES, generate_id, parse_date, parse_namespace_uuid,

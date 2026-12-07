@@ -203,6 +203,27 @@ pub fn unit_catalog(category: UnitCategory) -> String {
     output
 }
 
+/// One catalogued unit for a category: its canonical symbol and a
+/// human-readable description.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct UnitInfo {
+    /// The canonical symbol (for example `km`).
+    pub symbol: &'static str,
+    /// Human-readable description (for example `kilometer`).
+    pub description: &'static str,
+}
+
+/// Lists the units available for `category`, in catalog order.
+///
+/// This is the structured form of the [`unit_catalog`] listing: clients such
+/// as the GUI build unit pickers from it without duplicating the unit tables.
+pub fn unit_list(category: UnitCategory) -> impl Iterator<Item = UnitInfo> {
+    category.units().iter().map(|def| UnitInfo {
+        symbol: def.symbol,
+        description: def.description,
+    })
+}
+
 // -------- Unit registry --------
 
 /// Static definition of one unit within a category.
@@ -1173,5 +1194,37 @@ mod tests {
         assert!(mass.contains("tonne"));
         let time = unit_catalog(UnitCategory::Time);
         assert!(time.contains("calendar"));
+    }
+
+    #[test]
+    fn unit_list_matches_the_catalog() {
+        for category in [
+            UnitCategory::Storage,
+            UnitCategory::DataRate,
+            UnitCategory::Length,
+            UnitCategory::Time,
+            UnitCategory::Mass,
+        ] {
+            let units: Vec<UnitInfo> = unit_list(category).collect();
+            assert!(!units.is_empty(), "{category:?} lists units");
+
+            let mut symbols: Vec<&str> = units.iter().map(|unit| unit.symbol).collect();
+            let count = symbols.len();
+            symbols.sort_unstable();
+            symbols.dedup();
+            assert_eq!(symbols.len(), count, "{category:?} symbols are unique");
+
+            // The rendered catalog carries every structured entry verbatim, so
+            // the CLI listing and the GUI pickers cannot drift apart.
+            let catalog = unit_catalog(category);
+            for unit in &units {
+                assert!(!unit.description.is_empty(), "{category:?} describes {}", unit.symbol);
+                assert!(
+                    catalog.contains(&format!("  {:<8} {}", unit.symbol, unit.description)),
+                    "{category:?} lists {}",
+                    unit.symbol
+                );
+            }
+        }
     }
 }
