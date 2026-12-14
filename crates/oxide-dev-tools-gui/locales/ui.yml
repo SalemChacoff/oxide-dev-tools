@@ -68,6 +68,8 @@ app:
       en: Ready
     done:
       en: Done
+    valid:
+      en: Valid
     invalid:
       en: Invalid
     nothing_to_show:
@@ -215,7 +217,7 @@ app:
         title:
           en: URL
         description:
-          en: Check URL syntax.
+          en: Check URL and URI syntax.
       uuid:
         title:
           en: UUID
@@ -880,6 +882,176 @@ app:
         en: "1970-01-01"
       validation_precision:
         en: Precision must be between 0 and 18
+  validators:
+    report_title:
+      en: Validation report
+    normalized:
+      en: Normalized
+    issues:
+      en: Issues
+    warnings:
+      en: Warnings
+    yes:
+      en: Yes
+    email:
+      input_label:
+        en: Email address
+      input_help:
+        en: Validate an RFC 5321 mailbox or an RFC 5322 header addr-spec locally.
+      input_placeholder:
+        en: user@example.com
+      mode_label:
+        en: Grammar
+      mode_help:
+        en: Standard validates SMTP mailboxes; Header accepts message-header addr-spec syntax.
+      mode_standard:
+        en: Standard
+      mode_header:
+        en: Header
+      options_label:
+        en: Validation options
+      options_help:
+        en: Choose which email constructs are accepted.
+      allow_quoted:
+        en: Allow quoted local parts
+      allow_literal:
+        en: Allow address literals
+      allow_utf8:
+        en: Allow UTF-8 (SMTPUTF8 and IDN)
+      require_tld:
+        en: Require a multi-label domain
+      local_part:
+        en: Local part
+      domain:
+        en: Domain
+      domain_kind:
+        en: Domain kind
+      domain_dns:
+        en: DNS
+      domain_ipv4:
+        en: IPv4 literal
+      domain_ipv6:
+        en: IPv6 literal
+      domain_general:
+        en: General literal
+      smtputf8:
+        en: SMTPUTF8
+      idn:
+        en: Internationalized domain (IDN)
+      validation_invalid:
+        en: Enter an email address that satisfies the selected grammar and options
+    url:
+      input_label:
+        en: URL or URI
+      input_help:
+        en: Enter an absolute URL or URI. Validation is local and never opens the address.
+      input_placeholder:
+        en: "https://example.com/path?q=1#fragment"
+      schemes_label:
+        en: Allowed schemes
+      schemes_help:
+        en: Optional comma-separated schemes, matched case-insensitively. Empty accepts every scheme.
+      schemes_placeholder:
+        en: "https, http, ftp"
+      options_label:
+        en: Validation options
+      options_help:
+        en: Restrict which absolute URLs and URIs are accepted.
+      require_host:
+        en: Require a host
+      scheme:
+        en: Scheme
+      host:
+        en: Host
+      host_kind:
+        en: Host kind
+      host_none:
+        en: None
+      host_domain:
+        en: Domain
+      host_ipv4:
+        en: IPv4
+      host_ipv6:
+        en: IPv6
+      port:
+        en: Port
+      path:
+        en: Path
+      query:
+        en: Query
+      fragment:
+        en: Fragment
+      validation_invalid:
+        en: Enter an absolute URL or URI that satisfies the selected options
+    ip:
+      input_label:
+        en: IP address
+      input_help:
+        en: Enter an IPv4 or IPv6 address, optionally with an IPv6 zone identifier.
+      input_placeholder:
+        en: "192.0.2.1 or 2001:db8::1"
+      mode_label:
+        en: Address family
+      mode_help:
+        en: Auto-detect the family or require IPv4 or IPv6 explicitly.
+      mode_auto:
+        en: Auto
+      mode_ipv4:
+        en: IPv4
+      mode_ipv6:
+        en: IPv6
+      options_label:
+        en: Validation options
+      options_help:
+        en: Choose which address forms and ranges are accepted.
+      require_global:
+        en: Require a globally routable address
+      allow_leading_zeros:
+        en: Allow leading zeros in IPv4 octets
+      allow_zone:
+        en: Allow IPv6 zone identifiers
+      version:
+        en: Version
+      version_ipv4:
+        en: IPv4
+      version_ipv6:
+        en: IPv6
+      class:
+        en: Class
+      class_unspecified:
+        en: Unspecified
+      class_loopback:
+        en: Loopback
+      class_private:
+        en: Private
+      class_link_local:
+        en: Link-local
+      class_multicast:
+        en: Multicast
+      class_broadcast:
+        en: Broadcast
+      class_documentation:
+        en: Documentation
+      class_benchmark:
+        en: Benchmark
+      class_shared:
+        en: Shared (carrier-grade NAT)
+      class_unique_local:
+        en: Unique local
+      class_ipv4_mapped:
+        en: IPv4-mapped IPv6
+      class_discard:
+        en: Discard-only
+      class_teredo:
+        en: Teredo
+      class_six_to_four:
+        en: 6to4
+      class_global:
+        en: Global
+      class_reserved:
+        en: Reserved
+      validation_invalid:
+        en: Enter an IP address that satisfies the selected family and options
   settings:
     title:
       en: Settings

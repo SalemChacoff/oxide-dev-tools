@@ -758,7 +758,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] JSON ↔ YAML ↔ XML document conversion
 
 #### Phase 7.9 — Validators UI
-- [ ] Email, URL/URI, IP
+- [x] Email, URL/URI, IP
 - [ ] UUID, credit card
 - [ ] Password strength
 - [ ] JSON/YAML/XML syntax
