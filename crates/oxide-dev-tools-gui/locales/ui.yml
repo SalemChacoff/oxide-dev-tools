@@ -1184,6 +1184,79 @@ app:
         en: Digits
       validation_invalid:
         en: Enter a card number that satisfies the checksum and selected options
+    password:
+      input_label:
+        en: Password
+      input_help:
+        en: Analyzed locally in this window; nothing is sent anywhere.
+      input_placeholder:
+        en: Type or paste a password
+      min_score_label:
+        en: Minimum score
+      min_score_help:
+        en: Require a minimum strength score; below it the analysis reports an issue.
+      min_score_none:
+        en: No minimum
+      min_score_1:
+        en: "1 – Weak"
+      min_score_2:
+        en: "2 – Fair"
+      min_score_3:
+        en: "3 – Strong"
+      min_score_4:
+        en: "4 – Very strong"
+      user_inputs_label:
+        en: Personal details
+      user_inputs_help:
+        en: Optional names, usernames, or email addresses, one per line. They are scored as easy-to-guess words.
+      user_inputs_placeholder:
+        en: "alice, alice@example.com"
+      band_very_weak:
+        en: Very weak
+      band_weak:
+        en: Weak
+      band_fair:
+        en: Fair
+      band_strong:
+        en: Strong
+      band_very_strong:
+        en: Very strong
+      meter_label:
+        en: Strength score
+      score_label:
+        en: Score
+      score_value:
+        en: "%{score}/4"
+      length_label:
+        en: Length
+      length_value:
+        en: "%{count} characters"
+      entropy_label:
+        en: Entropy
+      entropy_value:
+        en: "%{bits} bits"
+      guesses_label:
+        en: Guesses
+      guesses_value:
+        en: "10^%{power}"
+      classes_label:
+        en: Character classes
+      classes_value:
+        en: "lower %{lowercase} · upper %{uppercase} · digits %{digits} · symbols %{symbols} · other %{other}"
+      patterns_label:
+        en: Patterns
+      crack_online_throttled_label:
+        en: Online throttled
+      crack_online_unthrottled_label:
+        en: Online unthrottled
+      crack_offline_slow_label:
+        en: Offline slow hash
+      crack_offline_fast_label:
+        en: Offline fast hash
+      suggestions_title:
+        en: Suggestions
+      validation_invalid:
+        en: Choose a stronger password or lower the minimum score
   settings:
     title:
       en: Settings

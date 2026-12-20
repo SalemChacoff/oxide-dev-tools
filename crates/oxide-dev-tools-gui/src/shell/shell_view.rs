@@ -39,7 +39,7 @@ use crate::shell::palette;
 use crate::shell::search_header::SearchHeader;
 use crate::text::{CaseView, CodecView, CountView, ScanView, TruncateView};
 use crate::theme::{self, ThemePreference};
-use crate::validators::{CardView, EmailView, IpView, UrlView, UuidView};
+use crate::validators::{CardView, EmailView, IpView, PasswordView, UrlView, UuidView};
 
 /// The window's app content.
 pub struct ShellView {
@@ -74,6 +74,7 @@ pub struct ShellView {
     ip_page: Entity<IpView>,
     uuid_page: Entity<UuidView>,
     card_page: Entity<CardView>,
+    password_page: Entity<PasswordView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -122,6 +123,7 @@ impl ShellView {
         let ip_page = cx.new(|cx| IpView::new(window, cx).on_run(run_reporter.clone()));
         let uuid_page = cx.new(|cx| UuidView::new(window, cx).on_run(run_reporter.clone()));
         let card_page = cx.new(|cx| CardView::new(window, cx).on_run(run_reporter.clone()));
+        let password_page = cx.new(|cx| PasswordView::new(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -197,6 +199,7 @@ impl ShellView {
             ip_page,
             uuid_page,
             card_page,
+            password_page,
             _subscriptions: subscriptions,
         }
     }
@@ -388,6 +391,7 @@ impl ShellView {
             "ip" => self.ip_page.clone().into_any_element(),
             "uuid" => self.uuid_page.clone().into_any_element(),
             "card" => self.card_page.clone().into_any_element(),
+            "password" => self.password_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -744,9 +748,9 @@ mod tests {
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-            // `password` is still unshipped; retarget this check as later
+            // `json-validator` is still unshipped; retarget this check as later
             // phases replace the placeholder.
-            window.click("tool-card-password", cx);
+            window.click("tool-card-json-validator", cx);
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
@@ -756,7 +760,7 @@ mod tests {
                 .try_find("tool-page-title")
                 .expect("the placeholder title renders");
             assert_eq!(title.role(), Some(Role::Heading));
-            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.validators.json-validator.title").as_ref()));
 
             let placeholder = window
                 .try_find("tool-placeholder")
@@ -765,7 +769,7 @@ mod tests {
             assert_eq!(placeholder.label(), Some(rust_i18n::t!("app.shell.placeholder_title").as_ref()));
 
             let detail = window.try_find("detail").expect("the detail area renders");
-            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.json-validator.title").as_ref()));
         });
     }
 
@@ -795,6 +799,36 @@ mod tests {
             let tool = window
                 .try_find((ElementId::from("sidebar-tool"), "uuid"))
                 .expect("the UUID tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_password_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-password", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("password-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "password"))
+                .expect("the password tool row renders");
             assert_eq!(tool.selected(), Some(true));
         });
     }

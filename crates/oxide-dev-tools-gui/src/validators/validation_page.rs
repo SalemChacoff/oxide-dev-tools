@@ -286,7 +286,7 @@ fn normalized_row(id: ElementId, value: SharedString, cx: &mut App) -> impl Into
 }
 
 /// A named issue/warning list whose accessible label matches its painted text.
-fn message_group(
+pub(crate) fn message_group(
     id: impl Into<ElementId>,
     title: SharedString,
     messages: Vec<SharedString>,
