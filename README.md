@@ -761,7 +761,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] Email, URL/URI, IP
 - [x] UUID, credit card
 - [x] Password strength
-- [ ] JSON/YAML/XML syntax
+- [x] JSON/YAML/XML syntax
 - [ ] File type detection
 
 #### Phase 7.10 — Comparators UI

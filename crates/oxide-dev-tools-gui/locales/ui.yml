@@ -1257,6 +1257,53 @@ app:
         en: Suggestions
       validation_invalid:
         en: Choose a stronger password or lower the minimum score
+    syntax:
+      input_label:
+        en: Document
+      input_help_json:
+        en: Validate JSON syntax locally per RFC 8259; parser errors keep their line and column.
+      input_help_yaml:
+        en: Validate a single YAML document locally; anchors and aliases are resolved by the parser.
+      input_help_xml:
+        en: Validate XML well-formedness locally; external resources are never resolved.
+      input_placeholder_json:
+        en: '{"key": "value"}'
+      input_placeholder_yaml:
+        en: "key: value"
+      input_placeholder_xml:
+        en: "<root/>"
+      options_label:
+        en: XML validation options
+      options_help:
+        en: Choose how XML well-formedness is checked.
+      allow_dtd:
+        en: Allow DTD declarations
+      max_depth_label:
+        en: Maximum nesting depth
+      max_depth_help:
+        en: Element nesting is capped; leave empty to use the default of 512.
+      max_depth_placeholder:
+        en: "512"
+      validation_depth:
+        en: Maximum depth must be a whole number
+      format:
+        en: Format
+      root:
+        en: Root
+      depth:
+        en: Depth
+      format_json:
+        en: JSON
+      format_yaml:
+        en: YAML
+      format_xml:
+        en: XML
+      validation_invalid_json:
+        en: Enter a well-formed JSON document
+      validation_invalid_yaml:
+        en: Enter a well-formed YAML document
+      validation_invalid_xml:
+        en: Enter a well-formed XML document
   settings:
     title:
       en: Settings
