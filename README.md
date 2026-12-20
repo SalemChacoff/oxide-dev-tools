@@ -759,7 +759,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 
 #### Phase 7.9 — Validators UI
 - [x] Email, URL/URI, IP
-- [ ] UUID, credit card
+- [x] UUID, credit card
 - [ ] Password strength
 - [ ] JSON/YAML/XML syntax
 - [ ] File type detection

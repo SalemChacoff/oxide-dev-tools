@@ -893,6 +893,8 @@ app:
       en: Warnings
     yes:
       en: Yes
+    no:
+      en: No
     email:
       input_label:
         en: Email address
@@ -1052,6 +1054,136 @@ app:
         en: Reserved
       validation_invalid:
         en: Enter an IP address that satisfies the selected family and options
+    uuid:
+      input_label:
+        en: UUID
+      input_help:
+        en: Validate UUID syntax, form, version, and variant locally per RFC 9562.
+      input_placeholder:
+        en: 550e8400-e29b-41d4-a716-446655440000
+      form_label:
+        en: Required form
+      form_help:
+        en: Accept any supported serialization form or require a specific one.
+      form_any:
+        en: Any form
+      form_simple:
+        en: Simple (32 hex digits)
+      form_hyphenated:
+        en: Hyphenated (8-4-4-4-12)
+      form_braced:
+        en: Braced ({…})
+      form_urn:
+        en: URN (urn:uuid:…)
+      version_label:
+        en: Required version
+      version_help:
+        en: Accept any version or require a specific RFC 9562 version.
+      version_any:
+        en: Any version
+      version_nil:
+        en: Nil
+      version_max:
+        en: Max
+      version_v1:
+        en: v1
+      version_v2:
+        en: v2
+      version_v3:
+        en: v3
+      version_v4:
+        en: v4
+      version_v5:
+        en: v5
+      version_v6:
+        en: v6
+      version_v7:
+        en: v7
+      version_v8:
+        en: v8
+      version_unknown:
+        en: Unknown
+      variant_label:
+        en: Required variant
+      variant_help:
+        en: Accept any variant or require a specific RFC 9562 variant.
+      variant_any:
+        en: Any variant
+      variant_ncs:
+        en: NCS
+      variant_rfc4122:
+        en: RFC 4122
+      variant_microsoft:
+        en: Microsoft
+      variant_future:
+        en: Future
+      detected_form:
+        en: Form
+      detected_version:
+        en: Version
+      detected_variant:
+        en: Variant
+      validation_invalid:
+        en: Enter a UUID that satisfies the selected form, version, and variant
+    card:
+      input_label:
+        en: Card number
+      input_help:
+        en: Check the Luhn checksum and detect the issuing network locally. The number is never sent anywhere.
+      input_placeholder:
+        en: "4111 1111 1111 1111"
+      network_label:
+        en: Required network
+      network_help:
+        en: Accept any network or require a specific issuer.
+      network_any:
+        en: Any network
+      network_visa:
+        en: Visa
+      network_mastercard:
+        en: Mastercard
+      network_amex:
+        en: American Express
+      network_discover:
+        en: Discover
+      network_diners:
+        en: Diners Club
+      network_jcb:
+        en: JCB
+      network_unionpay:
+        en: UnionPay
+      network_maestro:
+        en: Maestro
+      network_mir:
+        en: Mir
+      network_rupay:
+        en: RuPay
+      network_elo:
+        en: Elo
+      network_hipercard:
+        en: Hipercard
+      network_verve:
+        en: Verve
+      network_uatp:
+        en: UATP
+      network_unknown:
+        en: Unknown
+      options_label:
+        en: Validation options
+      options_help:
+        en: Choose how separators and unrecognized networks are handled.
+      require_network:
+        en: Require a recognized network
+      no_separators:
+        en: Reject spaces and hyphens
+      network:
+        en: Network
+      luhn:
+        en: Luhn checksum
+      digits:
+        en: Digits
+      validation_invalid:
+        en: Enter a card number that satisfies the checksum and selected options
   settings:
     title:
       en: Settings
