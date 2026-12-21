@@ -762,7 +762,7 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] UUID, credit card
 - [x] Password strength
 - [x] JSON/YAML/XML syntax
-- [ ] File type detection
+- [x] File type detection
 
 #### Phase 7.10 — Comparators UI
 - [ ] Text diff

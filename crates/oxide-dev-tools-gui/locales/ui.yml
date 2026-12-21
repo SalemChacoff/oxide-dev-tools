@@ -1304,6 +1304,155 @@ app:
         en: Enter a well-formed YAML document
       validation_invalid_xml:
         en: Enter a well-formed XML document
+    file:
+      file_label:
+        en: File
+      file_help:
+        en: Detects the type from the file's content, not its name.
+      choose:
+        en: Choose file…
+      no_file:
+        en: No file selected
+      selected:
+        en: "%{name} (%{size} bytes)"
+      expected_label:
+        en: Expected type
+      expected_help:
+        en: Optionally require the file to be a specific type.
+      expected_any:
+        en: Any type
+      error_read:
+        en: "Could not read the file: %{error}"
+      issue_unknown:
+        en: Unknown file type
+      issue_expected:
+        en: Expected %{expected} but detected %{detected}
+      warning_extension:
+        en: Detected %{detected} but the extension “%{extension}” does not match
+      report_type:
+        en: Type
+      report_mime:
+        en: MIME type
+      report_confidence:
+        en: Confidence
+      report_extension:
+        en: Extension
+      report_extension_match:
+        en: Extension matches
+      report_expected_match:
+        en: Expected type matches
+      report_layers:
+        en: Detection layers
+      confidence_high:
+        en: High
+      confidence_medium:
+        en: Medium
+      confidence_low:
+        en: Low
+      confidence_none:
+        en: None
+      kind_pdf:
+        en: pdf
+      kind_rtf:
+        en: rtf
+      kind_docx:
+        en: docx
+      kind_xlsx:
+        en: xlsx
+      kind_pptx:
+        en: pptx
+      kind_odt:
+        en: odt
+      kind_ods:
+        en: ods
+      kind_odp:
+        en: odp
+      kind_epub:
+        en: epub
+      kind_jar:
+        en: jar
+      kind_png:
+        en: png
+      kind_jpeg:
+        en: jpeg
+      kind_gif:
+        en: gif
+      kind_bmp:
+        en: bmp
+      kind_webp:
+        en: webp
+      kind_tiff:
+        en: tiff
+      kind_ico:
+        en: ico
+      kind_svg:
+        en: svg
+      kind_psd:
+        en: psd
+      kind_mp3:
+        en: mp3
+      kind_wav:
+        en: wav
+      kind_flac:
+        en: flac
+      kind_ogg:
+        en: ogg
+      kind_aac:
+        en: aac
+      kind_m4a:
+        en: m4a
+      kind_midi:
+        en: midi
+      kind_mp4:
+        en: mp4
+      kind_webm:
+        en: webm
+      kind_avi:
+        en: avi
+      kind_zip:
+        en: zip
+      kind_gzip:
+        en: gzip
+      kind_seven_zip:
+        en: 7z
+      kind_rar:
+        en: rar
+      kind_tar:
+        en: tar
+      kind_bzip2:
+        en: bzip2
+      kind_xz:
+        en: xz
+      kind_elf:
+        en: elf
+      kind_pe:
+        en: pe
+      kind_mach_o:
+        en: mach-o
+      kind_wasm:
+        en: wasm
+      kind_sqlite:
+        en: sqlite
+      kind_ttf:
+        en: ttf
+      kind_otf:
+        en: otf
+      kind_woff:
+        en: woff
+      kind_woff2:
+        en: woff2
+      kind_json:
+        en: json
+      kind_xml:
+        en: xml
+      kind_html:
+        en: html
+      kind_plain_text:
+        en: plain-text
+      kind_pem:
+        en: pem
+      kind_unknown:
+        en: unknown
   settings:
     title:
       en: Settings

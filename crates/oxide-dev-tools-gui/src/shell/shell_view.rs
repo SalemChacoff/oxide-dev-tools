@@ -39,7 +39,7 @@ use crate::shell::palette;
 use crate::shell::search_header::SearchHeader;
 use crate::text::{CaseView, CodecView, CountView, ScanView, TruncateView};
 use crate::theme::{self, ThemePreference};
-use crate::validators::{CardView, EmailView, IpView, PasswordView, SyntaxView, UrlView, UuidView};
+use crate::validators::{CardView, EmailView, FileView, IpView, PasswordView, SyntaxView, UrlView, UuidView};
 
 /// The window's app content.
 pub struct ShellView {
@@ -70,6 +70,7 @@ pub struct ShellView {
     unit_page: Entity<UnitView>,
     doc_page: Entity<DocView>,
     email_page: Entity<EmailView>,
+    file_page: Entity<FileView>,
     url_validator_page: Entity<UrlView>,
     ip_page: Entity<IpView>,
     uuid_page: Entity<UuidView>,
@@ -122,6 +123,7 @@ impl ShellView {
         let unit_page = cx.new(|cx| UnitView::new(window, cx).on_run(run_reporter.clone()));
         let doc_page = cx.new(|cx| DocView::new(window, cx).on_run(run_reporter.clone()));
         let email_page = cx.new(|cx| EmailView::new(window, cx).on_run(run_reporter.clone()));
+        let file_page = cx.new(|cx| FileView::new(window, cx).on_run(run_reporter.clone()));
         let url_validator_page = cx.new(|cx| UrlView::new(window, cx).on_run(run_reporter.clone()));
         let ip_page = cx.new(|cx| IpView::new(window, cx).on_run(run_reporter.clone()));
         let uuid_page = cx.new(|cx| UuidView::new(window, cx).on_run(run_reporter.clone()));
@@ -201,6 +203,7 @@ impl ShellView {
             unit_page,
             doc_page,
             email_page,
+            file_page,
             url_validator_page,
             ip_page,
             uuid_page,
@@ -396,6 +399,7 @@ impl ShellView {
             "unit" => self.unit_page.clone().into_any_element(),
             "doc" => self.doc_page.clone().into_any_element(),
             "email" => self.email_page.clone().into_any_element(),
+            "file" => self.file_page.clone().into_any_element(),
             "url-validator" => self.url_validator_page.clone().into_any_element(),
             "ip" => self.ip_page.clone().into_any_element(),
             "uuid" => self.uuid_page.clone().into_any_element(),
@@ -760,9 +764,9 @@ mod tests {
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-            // `file` is still unshipped; retarget this check as later
-            // phases replace the placeholder.
-            window.click("tool-card-file", cx);
+            // `dir` is still unshipped (Phase 7.10); retarget this check as
+            // later phases replace the placeholder.
+            window.click("tool-card-dir", cx);
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
@@ -772,7 +776,7 @@ mod tests {
                 .try_find("tool-page-title")
                 .expect("the placeholder title renders");
             assert_eq!(title.role(), Some(Role::Heading));
-            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
 
             let placeholder = window
                 .try_find("tool-placeholder")
@@ -781,7 +785,7 @@ mod tests {
             assert_eq!(placeholder.label(), Some(rust_i18n::t!("app.shell.placeholder_title").as_ref()));
 
             let detail = window.try_find("detail").expect("the detail area renders");
-            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
         });
     }
 
@@ -901,6 +905,36 @@ mod tests {
             let tool = window
                 .try_find((ElementId::from("sidebar-tool"), "email"))
                 .expect("the email tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_file_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-file", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("file-source").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "file"))
+                .expect("the file tool row renders");
             assert_eq!(tool.selected(), Some(true));
         });
     }

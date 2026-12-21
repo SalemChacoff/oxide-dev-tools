@@ -50,7 +50,7 @@ pub use text::unicode_codec::{UnicodeError, UnicodeKind, UnicodeOptions, Unicode
 pub use validators::card_validator::{CardNetwork, CardOptions, CardReport, validate_card};
 pub use validators::email_validator::{EmailDomainKind, EmailMode, EmailOptions, EmailReport, validate_email};
 pub use validators::file_type_validator::{
-    FileConfidence, FileTypeKind, FileTypeOptions, FileTypeReport, detect_file_type,
+    ALL_KINDS as FILE_TYPE_KINDS, FileConfidence, FileTypeKind, FileTypeOptions, FileTypeReport, detect_file_type,
 };
 pub use validators::ip_validator::{IpClass, IpMode, IpOptions, IpReport, IpVersion, validate_ip};
 pub use validators::password_validator::{

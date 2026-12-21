@@ -19,6 +19,7 @@ pub type ClickHandler = Rc<dyn Fn(&ClickEvent, &mut Window, &mut App)>;
 pub type OpenToolHandler = Rc<dyn Fn(&SharedString, &mut Window, &mut App)>;
 
 pub mod category_item;
+pub mod open_dialog;
 pub mod output_panel;
 pub mod recent_runs;
 pub mod registry;
@@ -30,6 +31,7 @@ pub mod tool_field;
 pub mod tool_page;
 
 pub use category_item::{SidebarNavGroup, SidebarNavItem};
+pub use open_dialog::{NativeOpenFileDialog, OpenFileDialog};
 pub use output_panel::OutputPanel;
 pub use recent_runs::{RECENT_RUNS_CAP, RecentRun, RecentRuns, RecentRunsState, relative_time};
 pub use registry::{Category, RegistryError, ToolMeta, ToolRegistry, ToolRegistryGlobal, registry};
