@@ -216,8 +216,9 @@ impl FileTypeKind {
 }
 
 /// Every detectable kind (excluding [`FileTypeKind::Unknown`]), used for the
-/// extension fallback and metadata coverage tests.
-const ALL_KINDS: &[FileTypeKind] = &[
+/// extension fallback, metadata coverage tests, and callers that offer an
+/// expected-type choice. Re-exported as `FILE_TYPE_KINDS` from the crate root.
+pub const ALL_KINDS: &[FileTypeKind] = &[
     FileTypeKind::Pdf,
     FileTypeKind::Rtf,
     FileTypeKind::Docx,

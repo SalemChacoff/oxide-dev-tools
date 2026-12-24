@@ -19,6 +19,7 @@ pub mod shared;
 pub mod shell;
 pub mod text;
 pub mod theme;
+pub mod validators;
 
 // The application's locale file (locales/ui.yml). English is the default
 // language and the fallback; see the `gpui-kit-i18n` agent skill.

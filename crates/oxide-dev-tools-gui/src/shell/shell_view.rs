@@ -39,6 +39,7 @@ use crate::shell::palette;
 use crate::shell::search_header::SearchHeader;
 use crate::text::{CaseView, CodecView, CountView, ScanView, TruncateView};
 use crate::theme::{self, ThemePreference};
+use crate::validators::{CardView, EmailView, FileView, IpView, PasswordView, SyntaxView, UrlView, UuidView};
 
 /// The window's app content.
 pub struct ShellView {
@@ -68,6 +69,16 @@ pub struct ShellView {
     timestamp_page: Entity<TimestampView>,
     unit_page: Entity<UnitView>,
     doc_page: Entity<DocView>,
+    email_page: Entity<EmailView>,
+    file_page: Entity<FileView>,
+    url_validator_page: Entity<UrlView>,
+    ip_page: Entity<IpView>,
+    uuid_page: Entity<UuidView>,
+    card_page: Entity<CardView>,
+    password_page: Entity<PasswordView>,
+    json_validator_page: Entity<SyntaxView>,
+    yaml_page: Entity<SyntaxView>,
+    xml_page: Entity<SyntaxView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -111,6 +122,16 @@ impl ShellView {
         let timestamp_page = cx.new(|cx| TimestampView::new(window, cx).on_run(run_reporter.clone()));
         let unit_page = cx.new(|cx| UnitView::new(window, cx).on_run(run_reporter.clone()));
         let doc_page = cx.new(|cx| DocView::new(window, cx).on_run(run_reporter.clone()));
+        let email_page = cx.new(|cx| EmailView::new(window, cx).on_run(run_reporter.clone()));
+        let file_page = cx.new(|cx| FileView::new(window, cx).on_run(run_reporter.clone()));
+        let url_validator_page = cx.new(|cx| UrlView::new(window, cx).on_run(run_reporter.clone()));
+        let ip_page = cx.new(|cx| IpView::new(window, cx).on_run(run_reporter.clone()));
+        let uuid_page = cx.new(|cx| UuidView::new(window, cx).on_run(run_reporter.clone()));
+        let card_page = cx.new(|cx| CardView::new(window, cx).on_run(run_reporter.clone()));
+        let password_page = cx.new(|cx| PasswordView::new(window, cx).on_run(run_reporter.clone()));
+        let json_validator_page = cx.new(|cx| SyntaxView::json(window, cx).on_run(run_reporter.clone()));
+        let yaml_page = cx.new(|cx| SyntaxView::yaml(window, cx).on_run(run_reporter.clone()));
+        let xml_page = cx.new(|cx| SyntaxView::xml(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -181,6 +202,16 @@ impl ShellView {
             timestamp_page,
             unit_page,
             doc_page,
+            email_page,
+            file_page,
+            url_validator_page,
+            ip_page,
+            uuid_page,
+            card_page,
+            password_page,
+            json_validator_page,
+            yaml_page,
+            xml_page,
             _subscriptions: subscriptions,
         }
     }
@@ -367,6 +398,16 @@ impl ShellView {
             "timestamp" => self.timestamp_page.clone().into_any_element(),
             "unit" => self.unit_page.clone().into_any_element(),
             "doc" => self.doc_page.clone().into_any_element(),
+            "email" => self.email_page.clone().into_any_element(),
+            "file" => self.file_page.clone().into_any_element(),
+            "url-validator" => self.url_validator_page.clone().into_any_element(),
+            "ip" => self.ip_page.clone().into_any_element(),
+            "uuid" => self.uuid_page.clone().into_any_element(),
+            "card" => self.card_page.clone().into_any_element(),
+            "password" => self.password_page.clone().into_any_element(),
+            "json-validator" => self.json_validator_page.clone().into_any_element(),
+            "yaml" => self.yaml_page.clone().into_any_element(),
+            "xml" => self.xml_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -723,9 +764,9 @@ mod tests {
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-            // `email` is still unshipped; retarget this check as later
-            // phases replace the placeholder.
-            window.click("tool-card-email", cx);
+            // `dir` is still unshipped (Phase 7.10); retarget this check as
+            // later phases replace the placeholder.
+            window.click("tool-card-dir", cx);
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
@@ -735,7 +776,7 @@ mod tests {
                 .try_find("tool-page-title")
                 .expect("the placeholder title renders");
             assert_eq!(title.role(), Some(Role::Heading));
-            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.validators.email.title").as_ref()));
+            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
 
             let placeholder = window
                 .try_find("tool-placeholder")
@@ -744,7 +785,308 @@ mod tests {
             assert_eq!(placeholder.label(), Some(rust_i18n::t!("app.shell.placeholder_title").as_ref()));
 
             let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_uuid_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-uuid", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("uuid-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.uuid.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.uuid.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "uuid"))
+                .expect("the UUID tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_password_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-password", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("password-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.password.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "password"))
+                .expect("the password tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_card_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-card", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("card-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.card.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.card.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "card"))
+                .expect("the credit card tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_email_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-email", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("email-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.email.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
             assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.email.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "email"))
+                .expect("the email tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_file_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-file", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("file-source").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.file.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "file"))
+                .expect("the file tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_url_validator_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-url-validator", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("url-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.url-validator.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.url-validator.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "url-validator"))
+                .expect("the URL validator tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_ip_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-ip", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("ip-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.ip.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.ip.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "ip"))
+                .expect("the IP tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_json_validator_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-json-validator", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("json-validator-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.json-validator.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.json-validator.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "json-validator"))
+                .expect("the JSON validator tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_yaml_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-yaml", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("yaml-input").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.yaml.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.yaml.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "yaml"))
+                .expect("the YAML tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_xml_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-xml", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("xml-input").is_some());
+            assert!(window.try_find("xml-allow-dtd").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.validators.xml.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.validators.xml.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "xml"))
+                .expect("the XML tool row renders");
+            assert_eq!(tool.selected(), Some(true));
         });
     }
 
