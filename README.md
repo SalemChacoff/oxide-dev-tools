@@ -765,10 +765,10 @@ work goes through the installed agent skills (`ui-workflow` orchestrator:
 - [x] File type detection
 
 #### Phase 7.10 — Comparators UI
-- [ ] Text diff
-- [ ] JSON deep compare
-- [ ] SemVer comparison
-- [ ] Directory comparison
+- [x] Text diff
+- [x] JSON deep compare
+- [x] SemVer comparison
+- [x] Directory comparison
 
 #### Phase 7.11 — Quality, CI & docs
 - [ ] UI integration tests per `gpui/test.md` (headless windows, `TestAppContext`, real events)

@@ -28,6 +28,7 @@ use gpui_kit::{
 };
 
 use crate::codecs::{Base64View, HexView, UrlCodecView};
+use crate::comparators::{DirView, JsonDiffView, SemverView, TextDiffView};
 use crate::converters::{DocView, TimestampView, UnitView};
 use crate::generators::{FakeView, IdView, KeyView, LoremView, RunReporter, SampleView};
 use crate::shared::recent_runs::{RecentRuns, RecentRunsState};
@@ -79,6 +80,10 @@ pub struct ShellView {
     json_validator_page: Entity<SyntaxView>,
     yaml_page: Entity<SyntaxView>,
     xml_page: Entity<SyntaxView>,
+    text_diff_page: Entity<TextDiffView>,
+    json_diff_page: Entity<JsonDiffView>,
+    semver_page: Entity<SemverView>,
+    dir_page: Entity<DirView>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -132,6 +137,10 @@ impl ShellView {
         let json_validator_page = cx.new(|cx| SyntaxView::json(window, cx).on_run(run_reporter.clone()));
         let yaml_page = cx.new(|cx| SyntaxView::yaml(window, cx).on_run(run_reporter.clone()));
         let xml_page = cx.new(|cx| SyntaxView::xml(window, cx).on_run(run_reporter.clone()));
+        let text_diff_page = cx.new(|cx| TextDiffView::new(window, cx).on_run(run_reporter.clone()));
+        let json_diff_page = cx.new(|cx| JsonDiffView::new(window, cx).on_run(run_reporter.clone()));
+        let semver_page = cx.new(|cx| SemverView::new(window, cx).on_run(run_reporter.clone()));
+        let dir_page = cx.new(|cx| DirView::new(window, cx).on_run(run_reporter.clone()));
         let sample_page = cx.new(|cx| SampleView::new(window, cx).on_run(run_reporter));
 
         let recent_runs = cx.new(|cx| {
@@ -212,6 +221,10 @@ impl ShellView {
             json_validator_page,
             yaml_page,
             xml_page,
+            text_diff_page,
+            json_diff_page,
+            semver_page,
+            dir_page,
             _subscriptions: subscriptions,
         }
     }
@@ -408,6 +421,10 @@ impl ShellView {
             "json-validator" => self.json_validator_page.clone().into_any_element(),
             "yaml" => self.yaml_page.clone().into_any_element(),
             "xml" => self.xml_page.clone().into_any_element(),
+            "text" => self.text_diff_page.clone().into_any_element(),
+            "json-diff" => self.json_diff_page.clone().into_any_element(),
+            "semver" => self.semver_page.clone().into_any_element(),
+            "dir" => self.dir_page.clone().into_any_element(),
             _ => {
                 let title = registry(cx)
                     .find(&id)
@@ -757,16 +774,16 @@ mod tests {
     }
 
     #[gpui_kit::test]
-    fn unshipped_tool_page_states_its_title_and_placeholder(cx: &mut TestAppContext) {
+    fn unregistered_tool_page_states_its_title_and_placeholder(cx: &mut TestAppContext) {
         install(cx);
-        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let (view, cx) = cx.add_window_view(ShellView::new);
         let cx: &mut VisualTestContext = cx;
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-            // `dir` is still unshipped (Phase 7.10); retarget this check as
-            // later phases replace the placeholder.
-            window.click("tool-card-dir", cx);
+            // Every seeded tool ships from Phase 7.10 on; drive the placeholder
+            // branch directly with an unregistered id.
+            view.update(cx, |view, cx| view.open_tool("pem", window, cx));
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
@@ -776,7 +793,7 @@ mod tests {
                 .try_find("tool-page-title")
                 .expect("the placeholder title renders");
             assert_eq!(title.role(), Some(Role::Heading));
-            assert_eq!(title.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
+            assert_eq!(title.label(), Some("pem"));
 
             let placeholder = window
                 .try_find("tool-placeholder")
@@ -785,7 +802,127 @@ mod tests {
             assert_eq!(placeholder.label(), Some(rust_i18n::t!("app.shell.placeholder_title").as_ref()));
 
             let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some("pem"));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_text_diff_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-text", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("text-left").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.comparators.text.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.text.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "text"))
+                .expect("the text diff tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_json_diff_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-json-diff", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("json-diff-left").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.comparators.json-diff.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.json-diff.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "json-diff"))
+                .expect("the JSON diff tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_semver_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-semver", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("semver-left").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.comparators.semver.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
+            assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.semver.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "semver"))
+                .expect("the SemVer tool row renders");
+            assert_eq!(tool.selected(), Some(true));
+        });
+    }
+
+    #[gpui_kit::test]
+    fn shipped_dir_page_replaces_the_placeholder(cx: &mut TestAppContext) {
+        install(cx);
+        let (_view, cx) = cx.add_window_view(ShellView::new);
+        let cx: &mut VisualTestContext = cx;
+
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            window.click("tool-card-dir", cx);
+        });
+        cx.update(|window, cx| {
+            _ = window.draw(cx);
+            assert!(window.try_find("tool-page").is_some());
+            assert!(window.try_find("dir-left").is_some());
+            assert!(window.try_find("tool-placeholder").is_none());
+
+            let heading = window
+                .try_find((ElementId::from("tool-page"), "title"))
+                .expect("the tool page title renders");
+            assert_eq!(heading.role(), Some(Role::Heading));
+            assert_eq!(heading.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
+            let detail = window.try_find("detail").expect("the detail area renders");
             assert_eq!(detail.label(), Some(rust_i18n::t!("app.tools.comparators.dir.title").as_ref()));
+            let tool = window
+                .try_find((ElementId::from("sidebar-tool"), "dir"))
+                .expect("the Directory tool row renders");
+            assert_eq!(tool.selected(), Some(true));
         });
     }
 

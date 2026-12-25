@@ -1453,6 +1453,159 @@ app:
         en: pem
       kind_unknown:
         en: unknown
+  comparators:
+    report_title:
+      en: Comparison report
+    identical:
+      en: Identical
+    differences_one:
+      en: "%{count} difference"
+    differences_many:
+      en: "%{count} differences"
+    text:
+      mode_lines:
+        en: Lines
+      mode_chars:
+        en: Characters
+      left_label:
+        en: Left text
+      left_help:
+        en: First text to compare.
+      right_label:
+        en: Right text
+      right_help:
+        en: Second text to compare.
+      context_label:
+        en: Context lines
+      context_help:
+        en: Unchanged lines shown around each change (line mode).
+      context_placeholder:
+        en: "3"
+      validation_context:
+        en: Enter a whole number of context lines
+      validation_too_long:
+        en: Character mode inputs must be at most %{limit} characters
+    json-diff:
+      left_label:
+        en: Left JSON
+      left_help:
+        en: First JSON document. A parse error names the failing side.
+      right_label:
+        en: Right JSON
+      right_help:
+        en: Second JSON document.
+      format_report:
+        en: Report
+      format_patch:
+        en: Patch
+      tolerance_label:
+        en: Numeric tolerance (%)
+      tolerance_help:
+        en: Relative tolerance in percent; empty compares numbers exactly.
+      tolerance_placeholder:
+        en: "0"
+      ignore_keys_label:
+        en: Ignore keys
+      ignore_keys_help:
+        en: Comma-separated object member names to skip at any depth.
+      ignore_keys_placeholder:
+        en: "timestamp, version"
+      ignore_order:
+        en: Compare arrays as sets (ignore order)
+      validation_invalid:
+        en: "Invalid JSON: %{message}"
+      validation_too_long:
+        en: JSON input must be at most %{limit} characters
+      validation_tolerance:
+        en: Enter a percentage between 0 and 100
+    semver:
+      mode_compare:
+        en: Compare
+      mode_satisfies:
+        en: Satisfies
+      left_label:
+        en: Left version
+      left_help:
+        en: A SemVer 2.0.0 version, e.g. 1.2.3.
+      right_label:
+        en: Right version
+      right_help:
+        en: The version to compare against.
+      version_label:
+        en: Version
+      requirement_label:
+        en: Requirement
+      requirement_help:
+        en: A Cargo-style requirement range, e.g. ^1.2 or >=1.0.0, <2.0.0.
+      left_placeholder:
+        en: 1.2.3
+      right_placeholder:
+        en: "2.0.0 or ^1.2"
+      expectation_label:
+        en: Expected relation
+      expectation_help:
+        en: Optional assertion checked against the precedence relation.
+      expectation_any:
+        en: Any relation
+      expectation_lt:
+        en: Left is lower (<)
+      expectation_le:
+        en: Left is lower or equal (<=)
+      expectation_eq:
+        en: Equal (=)
+      expectation_ge:
+        en: Left is higher or equal (>=)
+      expectation_gt:
+        en: Left is higher (>)
+      met:
+        en: Met
+      not_met:
+        en: Not met
+      satisfied:
+        en: Satisfied
+      not_satisfied:
+        en: Not satisfied
+      not_satisfied_line:
+        en: "%{version} does not satisfy %{requirement}"
+      validation_version:
+        en: Enter a SemVer 2.0.0 version, e.g. 1.2.3
+      validation_requirement:
+        en: Enter a Cargo-style requirement range, e.g. ^1.2
+      validation_too_long:
+        en: Semver input must be at most %{limit} characters
+    dir:
+      left_label:
+        en: Left directory
+      left_help:
+        en: Path to the first directory to compare.
+      right_label:
+        en: Right directory
+      right_help:
+        en: Path to the second directory to compare.
+      left_placeholder:
+        en: "./src-v1"
+      right_placeholder:
+        en: "./src-v2"
+      deep:
+        en: Hash file contents (SHA-256)
+      follow_symlinks:
+        en: Follow symlinked directories
+      ignore_label:
+        en: Ignore patterns
+      ignore_help:
+        en: Comma-separated * wildcard patterns to skip.
+      ignore_placeholder:
+        en: "*.tmp, target/*"
+      format_report:
+        en: Report
+      format_json:
+        en: JSON
+      validation_missing:
+        en: "Root directory \"%{path}\" does not exist"
+      validation_not_dir:
+        en: "Root \"%{path}\" is not a directory"
+      validation_io:
+        en: "Cannot read \"%{path}\": %{message}"
   settings:
     title:
       en: Settings
