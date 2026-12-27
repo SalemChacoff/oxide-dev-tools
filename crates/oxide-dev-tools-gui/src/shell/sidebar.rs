@@ -2,13 +2,14 @@
 //! built from the tool registry, plus the Settings slot in the footer.
 //!
 //! Rows are app-owned focusable controls (`shared::category_item`) rather than
-//! gpui-kit 0.7.1 `SidebarMenuItem`s: the library item renders a TreeItem
+//! gpui-kit `SidebarMenuItem`s: in 0.7.1 the library item rendered a TreeItem
 //! `div` without a focus handle, so pointer clicks worked while Tab could not
-//! reach a tool. Each row here is a Button-role control with a stable ID, an
-//! accessible name, selected/expanded state, a Tab stop, and Enter/Space
-//! activation. The active tool tints its own surface (`sidebar_accent`) with
-//! the accent foreground; category rows disclose their tool list with a
-//! chevron and `aria_expanded`.
+//! reach a tool; 1.0.0 adds a Tree-based sidebar menu, and the app keeps its
+//! tested Button-role rows. Each row here is a Button-role control with a
+//! stable ID, an accessible name, selected/expanded state, a Tab stop, and
+//! Enter/Space activation. The active tool tints its own surface
+//! (`sidebar_accent`) with the accent foreground; category rows disclose their
+//! tool list with a chevron and `aria_expanded`.
 
 use gpui_kit::assets::IconName;
 use gpui_kit::base::TestSupportExt as _;

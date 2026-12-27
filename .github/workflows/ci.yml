@@ -51,9 +51,9 @@ jobs:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           components: clippy
 
-      # gpui-kit 0.7.x (gpui-pre 0.3.8) on Linux builds zed-font-kit and the
-      # X11 backend: build scripts need fontconfig, and linking the GUI test
-      # binary needs libxcb + libxkbcommon (+ the X11 variant).
+      # gpui-kit 1.0.0 (gpui 0.3.0 / gpui-fast 0.1.23) on Linux builds
+      # zed-font-kit and the X11 backend: build scripts need fontconfig, and
+      # linking the GUI test binary needs libxcb + libxkbcommon (+ the X11 variant).
       # Package list from https://gpui-kit.com/docs/installation (Ubuntu 24.04).
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'
@@ -109,9 +109,9 @@ jobs:
         with:
           tool: nextest
 
-      # gpui-kit 0.7.x (gpui-pre 0.3.8) on Linux builds zed-font-kit and the
-      # X11 backend: build scripts need fontconfig, and linking the GUI test
-      # binary needs libxcb + libxkbcommon (+ the X11 variant).
+      # gpui-kit 1.0.0 (gpui 0.3.0 / gpui-fast 0.1.23) on Linux builds
+      # zed-font-kit and the X11 backend: build scripts need fontconfig, and
+      # linking the GUI test binary needs libxcb + libxkbcommon (+ the X11 variant).
       # Package list from https://gpui-kit.com/docs/installation (Ubuntu 24.04).
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'

@@ -10,13 +10,15 @@ allow = [
     "BSD-2-Clause",
     "BSD-3-Clause",
     "Unicode-3.0",
-    # Added for the gpui-kit 0.6.6 tree (Phase 7 security gate, user-approved 2026-10-04):
+    # Added for the gpui-kit tree (Phase 7 security gate, user-approved 2026-10-04):
     "MPL-2.0",
     "0BSD",
     "Zlib",
     "CC0-1.0",
     "ISC",
-    "bzip2-1.0.6",
+    # Boost Software License 1.0 (permissive, OSI/FSF approved): xxhash-rust via
+    # notify -> gpui-component 1.0.0. User-approved 2026-12-26 (gpui-kit 1.0.0).
+    "BSL-1.0",
 ]
 confidence-threshold = 0.8
 
@@ -24,15 +26,13 @@ confidence-threshold = 0.8
 version = 2
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/RustSec/advisory-db"]
-# gpui-kit tree (gpui-pre 0.3.8 pins these; no patches exist). Informational
-# "unmaintained" notices, not vulnerabilities. User-approved 2026-10-04;
-# re-checked on the 0.7.1 upgrade (2026-10-18), no patches upstream. Re-check
-# on further gpui-kit upgrades. `unmaintained` stays deny for everything else.
+# Transitive crates in the gpui-kit 1.0.0 tree (gpui 0.3.0) that carry
+# informational "unmaintained" notices, not vulnerabilities. User-approved
+# 2026-10-04; re-checked on the 1.0.0 upgrade (2026-12-26), still present with
+# no maintained replacement. Re-check on further gpui-kit upgrades.
+# `unmaintained` stays deny for everything else.
 ignore = [
-    "RUSTSEC-2024-0384", # instant
     "RUSTSEC-2024-0436", # paste
-    "RUSTSEC-2025-0134", # rustls-pemfile
-    "RUSTSEC-2026-0206", # rustybuzz
     "RUSTSEC-2026-0192", # ttf-parser
     # unsafe-libyaml (via serde_yaml_ng, a workspace dependency of core): the
     # crate is archived read-only with no patched release — serde_yaml_ng is
@@ -42,22 +42,23 @@ ignore = [
     "RUSTSEC-2024-0449", # unsafe-libyaml
     # zbus family (zbus_names / zvariant / zvariant_derive): merged into zbus
     # 6.0 as modules; "No safe upgrade is available" per the advisories. They
-    # hang off the Linux accessibility stack only (gpui-pre-linux ->
-    # accesskit_unix -> atspi-*), never linked on Windows/macOS builds.
-    # Informational "unmaintained" notices published after the 2026-10-04
-    # audit. Recorded with Phase 7.4 (2026-10-18); re-checked on the 0.7.1
-    # upgrade, same versions pinned via gpui-pre 0.3.8. Re-check on upgrades.
+    # hang off the Linux accessibility/portal stack only (gpui_platform_linux ->
+    # accesskit_unix / atspi-* / ashpd -> zbus 5.19), never linked on
+    # Windows/macOS builds. Informational "unmaintained" notices published
+    # after the 2026-10-04 audit. Recorded with Phase 7.4 (2026-10-18);
+    # re-checked on the 1.0.0 upgrade (2026-12-26), still pinned via zbus 5.19.
+    # Re-check on upgrades.
     "RUSTSEC-2026-0370", # zvariant
     "RUSTSEC-2026-0371", # zbus_names
     "RUSTSEC-2026-0372", # zvariant_derive
     # chrono / chrono-tz: maintenance notice published 2026-11 (all versions,
     # "No safe upgrade is available"). Informational, not a vulnerability.
-    # chrono is reachable transitively through gpui-kit 0.7.1 (gpui-base,
-    # gpui-component, gpui-pre) and zxcvbn, and used directly by core/CLI/GUI,
-    # so it cannot be dropped until the gpui stack migrates. chrono-tz is only
-    # used directly by core's timestamp converter and can be migrated to
-    # `jiff`/`time` independently. Re-check on gpui-kit upgrades and on any
-    # timezone rework; `unmaintained` stays deny for everything else.
+    # chrono is used directly by core/CLI/GUI and zxcvbn (it is no longer
+    # pulled by the gpui-kit 1.0.0 tree), so it cannot be dropped without
+    # migrating the timestamp converter and zxcvbn. chrono-tz is only used
+    # directly by core's timestamp converter and can be migrated to
+    # `jiff`/`time` independently. Re-check on any timezone rework;
+    # `unmaintained` stays deny for everything else.
     "RUSTSEC-2026-0543", # chrono
     "RUSTSEC-2026-0555", # chrono-tz
 ]
@@ -66,10 +67,11 @@ ignore = [
 multiple-versions = "deny"
 wildcards = "deny"
 # Duplicate versions that cannot be unified. Name-level skips for the
-# gpui-kit 0.6.6 tree: the pinned gpui-pre 0.3.6 stack plus platform-specific
-# variants (windows-*, objc2-*, core-foundation) pull separate versions of
-# these. Revisit on gpui-kit upgrades.
+# gpui-kit 1.0.0 tree: the gpui 0.3.0 / gpui-fast 0.1.23 stack plus
+# platform-specific variants (windows-*, objc2-*, core-foundation) pull
+# separate versions of these. Revisit on gpui-kit upgrades.
 skip = [
+    { name = "ashpd" },
     { name = "atomic" },
     { name = "base64" },
     { name = "bit-set" },
@@ -80,17 +82,19 @@ skip = [
     { name = "core-foundation" },
     { name = "crypto-common" },
     { name = "digest" },
-    { name = "dirs" },
-    { name = "dirs-sys" },
-    { name = "foldhash" },
     { name = "font-types" },
+    { name = "fontdb" },
     { name = "getrandom" },
-    { name = "gif" },
+    { name = "harfrust" },
     { name = "hashbrown" },
     { name = "heck" },
-    { name = "imagesize" },
+    { name = "hmac" },
     { name = "itertools" },
-    { name = "kurbo" },
+    { name = "jiff" },
+    { name = "jiff-core" },
+    { name = "jiff-tzdb" },
+    { name = "jiff-tzdb-platform" },
+    { name = "md-5" },
     { name = "miniz_oxide" },
     { name = "objc2" },
     { name = "objc2-app-kit" },
@@ -98,49 +102,43 @@ skip = [
     { name = "phf" },
     { name = "phf_generator" },
     { name = "phf_shared" },
-    { name = "png" },
     { name = "pollster" },
     { name = "quick-error" },
     { name = "rand" },
     { name = "rand_core" },
     { name = "read-fonts" },
-    { name = "redox_users" },
-    { name = "resvg" },
     { name = "roxmltree" },
     { name = "rustc-hash" },
     { name = "serde_spanned" },
     { name = "sha2" },
-    { name = "shlex" },
     { name = "skrifa" },
     { name = "spin" },
-    { name = "svgtypes" },
     { name = "thiserror" },
     { name = "thiserror-impl" },
     { name = "toml" },
     { name = "toml_datetime" },
     { name = "toml_edit" },
-    { name = "usvg" },
     { name = "windows" },
+    { name = "windows-collections" },
     { name = "windows-core" },
-    { name = "windows-implement" },
-    { name = "windows-interface" },
+    { name = "windows-future" },
     { name = "windows-link" },
-    { name = "windows-registry" },
+    { name = "windows-numerics" },
     { name = "windows-result" },
     { name = "windows-strings" },
     { name = "windows-sys" },
     { name = "windows-targets" },
+    { name = "windows-threading" },
     { name = "windows_aarch64_gnullvm" },
     { name = "windows_aarch64_msvc" },
     { name = "windows_i686_gnu" },
-    { name = "windows_i686_gnullvm" },
     { name = "windows_i686_msvc" },
     { name = "windows_x86_64_gnu" },
     { name = "windows_x86_64_gnullvm" },
     { name = "windows_x86_64_msvc" },
     { name = "winnow" },
-    { name = "zune-core" },
-    { name = "zune-jpeg" },
+    { name = "zbus" },
+    { name = "zbus_macros" },
     # Older duplicate versions from before the gpui-kit tree, kept with exact versions:
     { name = "r-efi", version = "5.3.0" },
     { name = "syn", version = "2.0.119" },

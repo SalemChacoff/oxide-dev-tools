@@ -105,28 +105,22 @@ impl RenderOnce for OutputPanel {
         let is_binary = self.is_binary();
 
         // Stacked flow: the page flows the panel under the form, so the panel
-        // bounds itself. The outer column takes `max_h(cap)` and the inner
-        // `overflow_hidden` wrapper is the scroll host, the gpui-kit recipe
-        // for a max-height pane (`MaxHeightParentTest` in `gpui-component`'s
-        // scrollable tests): `max_h` → `flex_1().overflow_hidden()` →
-        // `size_full().overflow_y_scrollbar()`. Putting `max_h` on the
-        // scrollable element itself copies the cap onto the scroll wrapper,
-        // so the data area never gets a definite host height and the page
-        // scroll swallows every wheel event. Side-by-side: the host gives the
-        // panel a definite height and `h_full` fills it.
+        // bounds itself. The cap goes straight on `overflow_y_scrollbar()`:
+        // gpui-kit 1.0's Scrollable copies the caller's `max_h` onto its
+        // wrapper and clears it from the content, so the cap clamps the scroll
+        // viewport while the data overflows and scrolls inside. (The 0.7
+        // recipe — `max_h` → `flex_1().overflow_hidden()` → scrollable — no
+        // longer bounds the viewport on official GPUI 0.3 when an ancestor has
+        // a definite height: the scroll element lays out at its content height
+        // and `max_offset` stays 0, so the wheel does nothing.) Side-by-side:
+        // the host gives the panel a definite height and `h_full` fills it.
         let content_cap = crate::shared::tool_page::stacked_result_cap(window);
 
         let content_area = match content_cap {
-            Some(cap) => v_flex()
-                .w_full()
-                .min_w_0()
+            Some(cap) => self
+                .content_states(v_flex().size_full(), cx)
+                .overflow_y_scrollbar()
                 .max_h(cap)
-                .child(
-                    div()
-                        .flex_1()
-                        .overflow_hidden()
-                        .child(self.content_states(v_flex().size_full(), cx).overflow_y_scrollbar()),
-                )
                 .into_any_element(),
             None => self
                 .content_states(div().flex_1().w_full().min_w_0().min_h_0(), cx)
@@ -299,12 +293,10 @@ impl OutputPanel {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::open_test_window;
     use gpui_kit::component::v_flex;
     use gpui_kit::test::TestWindowExt as _;
-    use gpui_kit::{
-        AppContext as _, Context, Render, Role, ScrollDelta, ScrollWheelEvent, TestAppContext, VisualTestContext,
-        point, px,
-    };
+    use gpui_kit::{AppContext as _, Context, Render, Role, ScrollDelta, TestAppContext, VisualTestContext, point, px};
     use std::cell::Cell;
     use std::rc::Rc;
 
@@ -537,23 +529,13 @@ mod tests {
                 height: gpui_kit::px(640.),
             },
         };
-        let (window, _content) = cx.update(|cx| {
-            gpui_kit::open_window(
-                gpui_kit::WindowOptions {
-                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |_, cx| {
-                    cx.new(|_| PanelTestView {
-                        content: "line\n".repeat(500).into(),
-                        binary: false,
-                        loading: false,
-                        with_export: false,
-                    })
-                },
-            )
-            .expect("open test window")
+        let (window, _content) = open_test_window(cx, bounds, |_, cx| {
+            cx.new(|_| PanelTestView {
+                content: "line\n".repeat(500).into(),
+                binary: false,
+                loading: false,
+                with_export: false,
+            })
         });
         let cx: &mut VisualTestContext = VisualTestContext::from_window(window, cx).into_mut();
 
@@ -595,57 +577,39 @@ mod tests {
                 height: px(640.),
             },
         };
-        let (window, _content) = cx.update(|cx| {
-            gpui_kit::open_window(
-                gpui_kit::WindowOptions {
-                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |_, cx| {
-                    cx.new(|_| PanelTestView {
-                        content: "line\n".repeat(500).into(),
-                        binary: false,
-                        loading: false,
-                        with_export: false,
-                    })
-                },
-            )
-            .expect("open test window")
+        let (window, _content) = open_test_window(cx, bounds, |_, cx| {
+            cx.new(|_| PanelTestView {
+                content: "line\n".repeat(500).into(),
+                binary: false,
+                loading: false,
+                with_export: false,
+            })
         });
         let cx: &mut VisualTestContext = VisualTestContext::from_window(window, cx).into_mut();
 
         cx.update(|window, cx| {
             _ = window.draw(cx);
-        });
-        let before = cx.update(|window, _| {
-            window
+            let before = window
                 .try_find((ElementId::from("panel"), "content"))
                 .expect("content renders")
                 .bounds()
                 .origin
-                .y
-        });
+                .y;
 
-        // Wheel inside the panel's data area.
-        cx.simulate_event(ScrollWheelEvent {
-            position: point(px(350.), px(200.)),
-            delta: ScrollDelta::Pixels(point(px(0.), px(-50.))),
-            ..Default::default()
-        });
-        cx.update(|window, cx| {
+            // Wheel inside the panel's data area: the test helper moves the
+            // pointer onto the panel and dispatches the wheel at its center
+            // (gpui 0.3 routes a scroll by the hit test under the pointer).
+            window.scroll("panel", ScrollDelta::Pixels(point(px(0.), px(-50.))), cx);
             _ = window.draw(cx);
-        });
-        let after = cx.update(|window, _| {
-            window
+            let after = window
                 .try_find((ElementId::from("panel"), "content"))
                 .expect("content renders")
                 .bounds()
                 .origin
-                .y
-        });
+                .y;
 
-        assert!(after < before, "the capped result must scroll internally: before {before:?}, after {after:?}");
+            assert!(after < before, "the capped result must scroll internally: before {before:?}, after {after:?}");
+        });
     }
 
     #[test]

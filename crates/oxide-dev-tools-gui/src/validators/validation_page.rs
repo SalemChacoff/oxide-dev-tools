@@ -323,6 +323,7 @@ pub(crate) fn message_group(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::open_test_window;
     use gpui_kit::test::TestWindowExt as _;
     use gpui_kit::{AppContext as _, Render, TestAppContext, VisualTestContext};
 
@@ -432,21 +433,11 @@ mod tests {
                 height: px(640.),
             },
         };
-        let (window, _view) = cx.update(|cx| {
-            gpui_kit::open_window(
-                gpui_kit::WindowOptions {
-                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |_, cx| {
-                    cx.new(|_| ReportTestView {
-                        verdict: Some(true),
-                        value: "unbroken".repeat(200).into(),
-                    })
-                },
-            )
-            .expect("open test window")
+        let (window, _view) = open_test_window(cx, bounds, |_, cx| {
+            cx.new(|_| ReportTestView {
+                verdict: Some(true),
+                value: "unbroken".repeat(200).into(),
+            })
         });
         let cx: &mut VisualTestContext = VisualTestContext::from_window(window, cx).into_mut();
 

@@ -249,20 +249,23 @@ fn build_config(mode: ThemeMode) -> ThemeConfig {
     assign_brand(dark, &mut colors);
     assign_actions_and_status(dark, &mut colors);
 
-    ThemeConfig {
-        is_default: false,
-        name: SharedString::from("oxide-design"),
-        mode,
-        font_size: None,
-        font_family: None,
-        mono_font_family: None,
-        mono_font_size: None,
-        radius: Some(6),
-        radius_lg: Some(8),
-        shadow: Some(false),
-        colors,
-        highlight: None,
-    }
+    // `ThemeConfig` is `#[non_exhaustive]` since gpui-kit 0.9, so build it from
+    // the default and assign the slots the oxide design sets; any new library
+    // fields keep their defaults.
+    let mut config = ThemeConfig::default();
+    config.is_default = false;
+    config.name = SharedString::from("oxide-design");
+    config.mode = mode;
+    config.font_size = None;
+    config.font_family = None;
+    config.mono_font_family = None;
+    config.mono_font_size = None;
+    config.radius = Some(6);
+    config.radius_lg = Some(8);
+    config.shadow = Some(false);
+    config.colors = colors;
+    config.highlight = None;
+    config
 }
 
 /// Neutral structure: `surface` fills containers, `surface_2` fills hover and

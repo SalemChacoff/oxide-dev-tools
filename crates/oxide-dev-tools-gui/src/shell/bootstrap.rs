@@ -44,12 +44,19 @@ pub fn run(cx: &mut App) {
         ..TitleBar::window_options()
     };
 
-    if let Err(error) = gpui_kit::open_window(options, cx, |window, cx| {
+    // `open_window` is asynchronous since gpui-kit 0.13: the task must be kept
+    // alive (dropping it cancels the window), so spawn a follow-up that awaits
+    // the result and reports a failure.
+    let opening = gpui_kit::open_window(options, cx, |window, cx| {
         theme::apply(cx, ThemePreference::System, window.appearance());
         cx.new(|cx| ShellView::new(window, cx))
-    }) {
-        eprintln!("oxide-gui: failed to open window: {error:#}");
-    }
+    });
+    cx.spawn(async move |_| {
+        if let Err(error) = opening.await {
+            eprintln!("oxide-gui: failed to open window: {error:#}");
+        }
+    })
+    .detach();
 }
 
 #[cfg(test)]

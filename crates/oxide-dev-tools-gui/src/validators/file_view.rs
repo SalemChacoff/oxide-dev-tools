@@ -488,6 +488,7 @@ mod tests {
     use gpui_kit::{Role, TestAppContext, VisualTestContext, px};
 
     use super::*;
+    use crate::test_support::open_test_window;
 
     const PNG_BYTES: &[u8] = b"\x89PNG\r\n\x1A\npadding";
 
@@ -860,17 +861,7 @@ mod tests {
                 height: px(640.),
             },
         };
-        let (window, view) = cx.update(|cx| {
-            gpui_kit::open_window(
-                gpui_kit::WindowOptions {
-                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |window, cx| cx.new(|cx| FileView::new(window, cx)),
-            )
-            .expect("open test window")
-        });
+        let (window, view) = open_test_window(cx, bounds, |window, cx| cx.new(|cx| FileView::new(window, cx)));
         let cx: &mut VisualTestContext = VisualTestContext::from_window(window, cx).into_mut();
 
         cx.update(|_, cx| {

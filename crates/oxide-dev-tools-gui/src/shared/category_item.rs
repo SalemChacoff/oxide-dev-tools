@@ -1,9 +1,11 @@
 //! `category_item` — accessible sidebar entries: one focusable row per tool,
 //! one disclosure row per category, and the Settings footer slot.
 //!
-//! gpui-kit 0.7.1's `SidebarMenuItem` renders a `TreeItem` `div` with a click
-//! handler but no focus handle, so pointer activation works while Tab cannot
-//! reach a tool. These entries implement the custom-control recipe instead:
+//! The app owns its rows instead of using gpui-kit's `SidebarMenuItem`: in
+//! 0.7.1 that item rendered a `TreeItem` `div` with a click handler but no
+//! focus handle, so pointer activation worked while Tab could not reach a
+//! tool; 1.0.0 adds a Tree-based menu, and the app keeps its tested
+//! Button-role rows. These entries implement the custom-control recipe:
 //! stable ID, Button role, accessible name, selected/expanded state, a tracked
 //! Tab stop, a visible focus ring, and one `on_click` listener that serves
 //! pointer, Enter/Space, and the AccessKit Click action.

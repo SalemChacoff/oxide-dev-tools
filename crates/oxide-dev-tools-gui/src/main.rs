@@ -21,6 +21,10 @@ pub mod text;
 pub mod theme;
 pub mod validators;
 
+// Shared helpers for the headless tests (`#[gpui_kit::test]`).
+#[cfg(test)]
+mod test_support;
+
 // The application's locale file (locales/ui.yml). English is the default
 // language and the fallback; see the `gpui-kit-i18n` agent skill.
 rust_i18n::i18n!("locales", fallback = "en");

@@ -130,7 +130,7 @@ impl ToolPage {
                     .id(form_id)
                     .child(form),
             )
-            .child(div().flex_1().min_h_0().child(result))
+            .child(div().flex_1().min_w_0().min_h_0().child(result))
             .id((ElementId::from("tool-panes"), "side"))
             .test_support()
     }
@@ -192,10 +192,11 @@ pub(crate) fn stacked_result_cap(window: &Window) -> Option<Pixels> {
 mod tests {
     use super::*;
     use crate::shared::OutputPanel;
+    use crate::test_support::open_test_window;
     use gpui_kit::test::TestWindowExt as _;
     use gpui_kit::{
-        AppContext as _, Bounds, Point, Render, ScrollDelta, ScrollWheelEvent, Size, TestAppContext, VisualTestContext,
-        WindowBounds, WindowOptions, point,
+        AppContext as _, Bounds, Point, Render, ScrollDelta, ScrollEvent, Size, TestAppContext, VisualTestContext,
+        point,
     };
 
     struct ChromeTestView;
@@ -264,17 +265,7 @@ mod tests {
                 height: px(height),
             },
         };
-        let (window, _content) = cx.update(|cx| {
-            gpui_kit::open_window(
-                WindowOptions {
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |_, cx| cx.new(|_| view),
-            )
-            .expect("open test window")
-        });
+        let (window, _content) = open_test_window(cx, bounds, |_, cx| cx.new(|_| view));
         VisualTestContext::from_window(window, cx).into_mut()
     }
 
@@ -462,7 +453,7 @@ mod tests {
 
         // Phase 1: a wheel over the form region scrolls the page, revealing
         // the result that starts below the fold.
-        cx.simulate_event(ScrollWheelEvent {
+        cx.simulate_event(ScrollEvent {
             position: point(px(400.), px(100.)),
             delta: ScrollDelta::Pixels(point(px(0.), px(-3000.))),
             ..Default::default()
@@ -499,7 +490,7 @@ mod tests {
         // Phase 2: a wheel over the visible result scrolls the panel's own
         // data area while the page stays pinned at its bottom.
         let wheel_at = point(content_after.origin.x + px(40.), content_after.origin.y + px(40.));
-        cx.simulate_event(ScrollWheelEvent {
+        cx.simulate_event(ScrollEvent {
             position: wheel_at,
             delta: ScrollDelta::Pixels(point(px(0.), px(-50.))),
             ..Default::default()

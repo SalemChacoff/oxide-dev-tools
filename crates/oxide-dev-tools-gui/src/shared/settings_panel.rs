@@ -298,38 +298,40 @@ mod tests {
             assert_eq!(theme.role(), Some(Role::Group));
             assert_eq!(theme.label(), Some(rust_i18n::t!("app.settings.theme").as_ref()));
 
-            // RadioGroup scopes its children and rewrites their ids to indices.
-            let system = window.within("settings-theme").find(0usize);
+            // Each radio keeps its own id inside the RadioGroup scope (gpui-kit
+            // 0.13+ no longer rewrites children to index ids).
+            let system = window.within("settings-theme").find("theme-system");
             assert_eq!(system.role(), Some(Role::RadioButton));
             assert_eq!(system.label(), Some(rust_i18n::t!("app.settings.system").as_ref()));
             assert_eq!(system.checked(), Some(true));
-            let dark = window.within("settings-theme").find(2usize);
+            let dark = window.within("settings-theme").find("theme-dark");
             assert_eq!(dark.label(), Some(rust_i18n::t!("app.settings.dark").as_ref()));
             assert_eq!(dark.checked(), Some(false));
 
             assert_eq!(state.read(cx).preference(), ThemePreference::System);
         });
 
-        // Move keyboard focus to the dark radio (third tab stop in the group)
-        // and activate it with Space.
+        // The group is one Tab stop: Tab lands on the checked radio (System).
+        // The arrow keys are roving — each press moves focus and selects the
+        // radio it reaches (gpui-kit 1.0 RadioGroup). Two Right presses reach
+        // Dark.
         cx.update(|window, cx| {
-            window.focus_next(cx);
-            window.focus_next(cx);
             window.focus_next(cx);
             _ = window.draw(cx);
 
-            let dark = window.within("settings-theme").find(2usize);
-            assert_eq!(dark.focused(), Some(true), "focus reaches the dark radio");
-            window.press("space", cx);
+            let system = window.within("settings-theme").find("theme-system");
+            assert_eq!(system.focused(), Some(true), "Tab lands on the checked radio");
+            window.press("right", cx);
+            window.press("right", cx);
             assert_eq!(state.read(cx).preference(), ThemePreference::Dark);
         });
         cx.update(|window, cx| {
             _ = window.draw(cx);
             assert_eq!(state.read(cx).preference(), ThemePreference::Dark);
 
-            let system = window.within("settings-theme").find(0usize);
+            let system = window.within("settings-theme").find("theme-system");
             assert_eq!(system.checked(), Some(false));
-            let dark = window.within("settings-theme").find(2usize);
+            let dark = window.within("settings-theme").find("theme-dark");
             assert_eq!(dark.checked(), Some(true));
             assert_eq!(dark.focused(), Some(true), "the selected radio keeps focus after the rerender");
         });

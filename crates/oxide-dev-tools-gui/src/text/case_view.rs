@@ -230,6 +230,7 @@ impl Render for CaseView {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::open_test_window;
     use gpui_kit::test::TestWindowExt as _;
     use gpui_kit::{Role, TestAppContext, VisualTestContext};
 
@@ -392,17 +393,7 @@ mod tests {
                 height: gpui_kit::px(800.),
             },
         };
-        let (window, view) = cx.update(|cx| {
-            gpui_kit::open_window(
-                gpui_kit::WindowOptions {
-                    window_bounds: Some(gpui_kit::WindowBounds::Windowed(bounds)),
-                    ..Default::default()
-                },
-                cx,
-                |window, cx| cx.new(|cx| CaseView::new(window, cx)),
-            )
-            .expect("open test window")
-        });
+        let (window, view) = open_test_window(cx, bounds, |window, cx| cx.new(|cx| CaseView::new(window, cx)));
         let cx: &mut VisualTestContext = VisualTestContext::from_window(window, cx).into_mut();
 
         // One unbreakable camelCase token far wider than the pane: the shared
