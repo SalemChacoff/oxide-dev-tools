@@ -51,6 +51,18 @@ ignore = [
     "RUSTSEC-2026-0370", # zvariant
     "RUSTSEC-2026-0371", # zbus_names
     "RUSTSEC-2026-0372", # zvariant_derive
+    # zbus 5.19.0 (and 6.3.0): RUSTSEC-2026-0724, a real vulnerability — not
+    # an informational notice like the ones above. Medium, CVSS 5.5
+    # (AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H): a local, availability-only D-Bus
+    # DoS. Reachable only through the Linux-only accessibility stack
+    # (gpui-kit -> gpui-pre-linux -> accesskit_unix/atspi/ashpd/notify-rust/
+    # oo7, all still requiring zbus ^5; never linked on Windows/macOS builds,
+    # and oxide code never calls zbus). Patched only in zbus >= 6.9.0
+    # (published 2026-12-26, 7-day-eligible 2027-01-02); no eligible fix
+    # exists until the accesskit/atspi/ashpd chain migrates to zbus 6.
+    # Accepted as a documented risk decision on 2026-12-27. Re-check on
+    # 2027-01-02 and on every gpui-kit upgrade.
+    "RUSTSEC-2026-0724", # zbus
     # chrono / chrono-tz: maintenance notice published 2026-11 (all versions,
     # "No safe upgrade is available"). Informational, not a vulnerability.
     # chrono is used directly by core/CLI/GUI and zxcvbn (it is no longer
